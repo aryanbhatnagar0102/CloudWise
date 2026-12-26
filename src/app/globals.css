@@ -2,18 +2,145 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  background-color: #f8fafc;
-  color: #0f172a;
+:root {
+  --bg-page: #f8fafc;
+  --chart-grid: #e2e8f0;
+  --chart-axis: #64748b;
+  --chart-line-active: #0f172a;
+  --chart-breach-dot-stroke: #ffffff;
+  --chart-waste-fill: rgba(245, 158, 11, 0.18);
+  --chart-waste-stroke: rgba(245, 158, 11, 0.4);
+  --chart-hover: rgba(59, 130, 246, 0.12);
+  --chart-breach-bg: rgba(239, 68, 68, 0.11);
+  --chart-breach-bg-hover: rgba(239, 68, 68, 0.22);
+  --chart-hover-neutral: rgba(15, 23, 42, 0.06);
+  --chart-onprem-line: #d97706;
+  --chart-cloud-line: #2563eb;
+  --chart-breakeven: #059669;
 }
 
-/* Crisp vector PDF export via browser Save-as-PDF (preserves ₹ and SVG charts) */
-@media print {
+.dark {
+  --bg-page: #020617;
+  --chart-grid: #1e293b;
+  --chart-axis: #94a3b8;
+  --chart-line-active: #f8fafc;
+  --chart-breach-dot-stroke: #0f172a;
+  --chart-waste-fill: rgba(245, 158, 11, 0.22);
+  --chart-waste-stroke: rgba(251, 191, 36, 0.45);
+  --chart-hover: rgba(96, 165, 250, 0.14);
+  --chart-breach-bg: rgba(248, 113, 113, 0.16);
+  --chart-breach-bg-hover: rgba(248, 113, 113, 0.28);
+  --chart-hover-neutral: rgba(248, 250, 252, 0.08);
+  --chart-onprem-line: #f59e0b;
+  --chart-cloud-line: #60a5fa;
+  --chart-breakeven: #34d399;
+}
+
+@layer base {
   body {
-    background-color: #ffffff !important;
+    @apply bg-slate-50 text-slate-900 transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100;
+    background-image: radial-gradient(
+      ellipse 80% 50% at 50% -20%,
+      rgba(59, 130, 246, 0.09),
+      transparent
+    );
+    background-repeat: no-repeat;
+  }
+
+  .dark body {
+    background-image: radial-gradient(
+      ellipse 80% 50% at 50% -20%,
+      rgba(59, 130, 246, 0.16),
+      transparent
+    );
+  }
+}
+
+.print-only {
+  display: none;
+}
+
+/* ==========================================================================
+   Compact 2-Page A4 Vector PDF Export (always prints crisp light colors)
+   ========================================================================== */
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm;
+}
+
+@media print {
+  /* Force light mode CSS variables & reset dark class backgrounds for paper */
+  :root,
+  html,
+  html.dark,
+  body,
+  .dark body {
+    --chart-grid: #e2e8f0 !important;
+    --chart-axis: #475569 !important;
+    --chart-line-active: #0f172a !important;
+    --chart-breach-dot-stroke: #ffffff !important;
+    --chart-waste-fill: rgba(245, 158, 11, 0.18) !important;
+    --chart-waste-stroke: rgba(245, 158, 11, 0.4) !important;
+    --chart-breach-bg: rgba(239, 68, 68, 0.11) !important;
+    --chart-onprem-line: #d97706 !important;
+    --chart-cloud-line: #2563eb !important;
+    --chart-breakeven: #059669 !important;
+    background: #ffffff !important;
+    background-image: none !important;
     color: #0f172a !important;
+    color-scheme: light !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
+  }
+
+  /* Override Tailwind dark surfaces when printing from dark mode */
+  .dark section,
+  .dark .print-card {
+    background-color: #ffffff !important;
+    border-color: #cbd5e1 !important;
+    color: #0f172a !important;
+    box-shadow: none !important;
+  }
+
+  .dark .print-card *,
+  .dark main * {
+    border-color: #e2e8f0 !important;
+    box-shadow: none !important;
+  }
+
+  .dark main h1,
+  .dark main h2,
+  .dark main h3,
+  .dark main strong,
+  .dark main td,
+  .dark main dd {
+    color: #0f172a !important;
+  }
+
+  .dark main p,
+  .dark main th,
+  .dark main dt,
+  .dark main li {
+    color: #334155 !important;
+  }
+
+  .dark .print-soft-bg {
+    background-color: #f8fafc !important;
+  }
+
+  .dark .print-badge-blue {
+    background-color: #2563eb !important;
+    color: #ffffff !important;
+  }
+
+  .dark .print-badge-emerald {
+    background-color: #d1fae5 !important;
+    color: #065f46 !important;
+  }
+
+  .dark .print-badge-red {
+    background-color: #dc2626 !important;
+    color: #ffffff !important;
   }
 
   header,
@@ -25,17 +152,81 @@ body {
     display: block !important;
   }
 
-  .print-avoid-break {
-    break-inside: avoid;
-    page-break-inside: avoid;
+  .print-stack {
+    display: block !important;
   }
 
   main {
     max-width: 100% !important;
     padding: 0 !important;
+    margin: 0 !important;
   }
-}
 
-.print-only {
-  display: none;
+  .print-page-break {
+    break-before: page !important;
+    page-break-before: always !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Compact spacing so all sections pack cleanly onto 2 full A4 pages */
+  .print-section {
+    padding: 10px 14px !important;
+    margin-bottom: 10px !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+  }
+
+  .print-gap-tight {
+    margin-top: 8px !important;
+    gap: 6px !important;
+  }
+
+  .print-space-y-tight > * + * {
+    margin-top: 10px !important;
+  }
+
+  .print-table th,
+  .print-table td {
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+    font-size: 10.5px !important;
+    line-height: 1.3 !important;
+  }
+
+  .print-kpi {
+    padding: 6px 8px !important;
+  }
+
+  .print-kpi-value {
+    font-size: 15px !important;
+    line-height: 1.2 !important;
+  }
+
+  .print-chart-wrap {
+    padding: 6px !important;
+    margin-top: 8px !important;
+  }
+
+  .print-chart-svg {
+    max-height: 195px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .print-text-xs {
+    font-size: 10.5px !important;
+    line-height: 1.35 !important;
+  }
+
+  .print-hide-scroll {
+    overflow: visible !important;
+  }
+
+  .print-table {
+    min-width: 0 !important;
+  }
 }

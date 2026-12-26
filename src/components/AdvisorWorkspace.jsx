@@ -68,38 +68,51 @@ export default function AdvisorWorkspace() {
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-      {/* Print-only PDF report header */}
-      <div className="print-only mb-4 border-b border-slate-300 pb-3">
-        <div className="flex items-center justify-between">
+      {/* Compact Print-only PDF Report Header (Page 1 top) */}
+      <div className="print-only mb-3 border-b-2 border-slate-800 pb-2">
+        <div className="flex items-start justify-between">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900">
+            <h1 className="text-xl font-bold text-slate-900">
               {APP_INFO.name} — Scenario Report
             </h1>
-            <p className="text-xs text-slate-600">{APP_INFO.subtitle}</p>
+            <p className="text-[11px] text-slate-600">{APP_INFO.subtitle}</p>
           </div>
-          <div className="text-right text-xs text-slate-600">
+          <div className="text-right text-[11px] text-slate-700">
             <div>
               <strong>{APP_INFO.author}</strong> · {APP_INFO.rollNo}
             </div>
-            <div>Problem {APP_INFO.problem}</div>
+            <div>Problem {APP_INFO.problem} · ABES Cloud Hackathon 2026</div>
           </div>
         </div>
-        <div className="mt-2 flex flex-wrap gap-3 text-xs text-slate-700">
-          <span>Users: <strong>{input.users}</strong></span>
-          <span>Storage: <strong>{input.storageGb} GB</strong></span>
-          <span>Data Out: <strong>{input.dataOutGb} GB</strong></span>
-          <span>OS Control: <strong>{input.needsOsControl ? "Yes" : "No"}</strong></span>
-          <span>Campus Data: <strong>{input.dataOnCampus ? "Yes" : "No"}</strong></span>
+        <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-0.5 text-[11px] text-slate-700">
+          <span>
+            Users: <strong>{input.users}</strong>
+          </span>
+          <span>
+            Storage: <strong>{input.storageGb} GB/mo</strong>
+          </span>
+          <span>
+            Data Out: <strong>{input.dataOutGb} GB/mo</strong>
+          </span>
+          <span>
+            OS Control: <strong>{input.needsOsControl ? "Yes" : "No"}</strong>
+          </span>
+          <span>
+            Campus Data: <strong>{input.dataOnCampus ? "Yes" : "No"}</strong>
+          </span>
         </div>
       </div>
 
-      {/* Screen header */}
-      <div className="no-print mb-6 flex flex-wrap items-center justify-between gap-3">
+      {/* Screen Hero Header */}
+      <div className="no-print mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-0.5 text-[11px] font-semibold text-blue-700 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-300">
+            ABES Cloud Hackathon 2026 · Problem {APP_INFO.problem}
+          </span>
+          <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
             {APP_INFO.name} Cost & Architecture Advisor
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
             Compare On-Demand IaaS, Reserved IaaS, PaaS, SaaS, and On-Premise
             costs using the ABES Cloud rate card.
           </p>
@@ -107,11 +120,12 @@ export default function AdvisorWorkspace() {
         <ExportPdfButton />
       </div>
 
-      <div className="no-print mb-6">
+      <div className="mb-6">
         <SaveScenarioBar input={payload} defaultName={defaultScenarioName} />
       </div>
 
-      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+      {/* Main grid: on print, collapses to full-width stack without hidden form gap */}
+      <div className="print-stack grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
         <div className="no-print lg:col-span-5">
           <WorkloadForm
             input={input}
@@ -121,22 +135,24 @@ export default function AdvisorWorkspace() {
             onHourChange={handleHourChange}
           />
         </div>
-        <div className="print-avoid-break lg:col-span-7">
+        <div className="lg:col-span-7">
           <CostResults estimate={estimate} />
         </div>
       </div>
 
-      <div className="print-avoid-break mt-6">
+      {/* Page 1 in PDF: Header + Cost Results + Mixed Plan Calculator
+          Page 2 in PDF: 24-Hour Elasticity Simulator + Break-Even Chart */}
+      <div className="mt-6 print:mt-0">
+        <MixedPlanCalculator input={input} />
+      </div>
+
+      <div className="print-page-break mt-6 space-y-6 print:mt-0 print:space-y-0">
         <ElasticityChart
           elasticity={estimate.elasticity}
           simulatorChoice={simulatorChoice}
           onSimulatorChoiceChange={setSimulatorChoice}
         />
-      </div>
-
-      <div className="mt-6 space-y-6">
         <BreakEvenChart costs={estimate.costs} />
-        <MixedPlanCalculator input={input} />
       </div>
     </main>
   );

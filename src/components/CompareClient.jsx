@@ -15,7 +15,7 @@ function DeltaBadge({ a, b, lowerIsBetter = true, suffix = "" }) {
 
   if (Math.abs(diff) < 0.01) {
     return (
-      <span className="font-mono text-xs text-slate-400 dark:text-slate-500">
+      <span className="font-mono text-xs text-stone-400 dark:text-stone-500">
         —
       </span>
     );
@@ -31,10 +31,10 @@ function DeltaBadge({ a, b, lowerIsBetter = true, suffix = "" }) {
 
   return (
     <span
-      className={`rounded-full px-2 py-0.5 font-mono text-xs font-semibold ${
+      className={`rounded border px-1.5 py-0.5 font-mono text-[11px] font-bold tabular-nums ${
         isImprovement
-          ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300"
-          : "bg-amber-50 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300"
+          ? "border-teal-800/30 bg-teal-50 text-teal-900 dark:border-teal-500/40 dark:bg-teal-500/15 dark:text-teal-300"
+          : "border-amber-700/30 bg-amber-50 text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/15 dark:text-amber-300"
       }`}
     >
       {sign}
@@ -45,14 +45,14 @@ function DeltaBadge({ a, b, lowerIsBetter = true, suffix = "" }) {
 
 function ComparisonRow({ label, aText, bText, delta }) {
   return (
-    <tr className="border-b border-slate-100 hover:bg-slate-50/70 dark:border-slate-800/80 dark:hover:bg-slate-800/40">
-      <td className="py-2.5 pr-3 text-sm font-medium text-slate-700 dark:text-slate-300">
+    <tr className="border-b border-stone-200 hover:bg-stone-50 dark:border-stone-800 dark:hover:bg-stone-800/40">
+      <td className="py-2.5 pr-3 text-sm font-medium text-stone-700 dark:text-stone-300">
         {label}
       </td>
-      <td className="px-3 py-2.5 text-right font-mono text-sm text-slate-900 dark:text-white">
+      <td className="px-3 py-2.5 text-right font-mono text-sm tabular-nums text-stone-900 dark:text-stone-50">
         {aText}
       </td>
-      <td className="px-3 py-2.5 text-right font-mono text-sm text-slate-900 dark:text-white">
+      <td className="px-3 py-2.5 text-right font-mono text-sm tabular-nums text-stone-900 dark:text-stone-50">
         {bText}
       </td>
       <td className="py-2.5 pl-3 text-right">{delta}</td>
@@ -151,46 +151,43 @@ export default function CompareClient() {
     scenario?.result?.costs?.[modelKey]?.total ?? 0;
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+    <main className="mx-auto max-w-6xl px-4 py-7 sm:px-6">
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-            Compare Saved Scenarios
+          <span className="lab-tag">Side-by-Side Diff</span>
+          <h1 className="mt-1 text-3xl font-bold tracking-tight text-stone-900 dark:text-stone-50">
+            Compare saved scenarios
           </h1>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-            Select any two saved scenarios to compare costs, recommendations,
-            and elasticity side by side.
+          <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">
+            Pick two snapshots from Postgres to diff costs, models, and SLA
+            breaches.
           </p>
         </div>
-        <Link
-          href="/"
-          className="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
-        >
+        <Link href="/" className="lab-btn-secondary">
           ← Back to Advisor
         </Link>
       </div>
 
       {listError && (
-        <div className="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-300">
+        <div className="mb-5 rounded-lg border-2 border-red-700 bg-red-50 px-4 py-3 font-mono text-xs text-red-900 dark:border-red-500/60 dark:bg-red-950/50 dark:text-red-200">
           {listError}
         </div>
       )}
 
-      {/* Selectors */}
-      <section className="mb-6 grid grid-cols-1 gap-4 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-soft dark:border-slate-800 dark:bg-slate-900/90 dark:shadow-soft-dark sm:grid-cols-2">
+      <section className="lab-card mb-6 grid grid-cols-1 gap-4 p-5 sm:grid-cols-2">
         <div>
           <label
             htmlFor="select-a"
-            className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-400"
+            className="lab-tag mb-1.5"
           >
-            Scenario A (Baseline)
+            Slot A — Baseline
           </label>
           <select
             id="select-a"
             value={idA}
             onChange={(e) => handleSelectA(e.target.value)}
             disabled={loadingList}
-            className="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-950/70 dark:text-slate-100"
+            className="w-full rounded-lg border-2 border-stone-900/20 bg-[#faf8f4] px-3 py-2 font-mono text-xs font-semibold text-stone-900 focus:border-stone-900 focus:outline-none dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
           >
             <option value="">
               {loadingList ? "Loading scenarios..." : "-- Pick Scenario A --"}
@@ -206,16 +203,16 @@ export default function CompareClient() {
         <div>
           <label
             htmlFor="select-b"
-            className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-indigo-700 dark:text-indigo-400"
+            className="mb-1.5 block font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-teal-800 dark:text-teal-400"
           >
-            Scenario B (Comparison)
+            Slot B — Challenger
           </label>
           <select
             id="select-b"
             value={idB}
             onChange={(e) => handleSelectB(e.target.value)}
             disabled={loadingList}
-            className="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-950/70 dark:text-slate-100"
+            className="w-full rounded-lg border-2 border-stone-900/20 bg-[#faf8f4] px-3 py-2 font-mono text-xs font-semibold text-stone-900 focus:border-stone-900 focus:outline-none dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
           >
             <option value="">
               {loadingList ? "Loading scenarios..." : "-- Pick Scenario B --"}
@@ -230,24 +227,21 @@ export default function CompareClient() {
       </section>
 
       {fetchError && (
-        <div className="mb-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300">
+        <div className="mb-5 rounded-lg border-2 border-amber-700 bg-amber-50 px-4 py-3 font-mono text-xs text-amber-900 dark:border-amber-500/50 dark:bg-amber-950/40 dark:text-amber-200">
           {fetchError}
         </div>
       )}
 
       {!loadingList && list.length === 0 && !listError && (
-        <div className="rounded-2xl border border-slate-200/80 bg-white p-10 text-center dark:border-slate-800 dark:bg-slate-900/90">
-          <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
+        <div className="lab-card p-10 text-center">
+          <h2 className="text-lg font-bold text-stone-900 dark:text-stone-50">
             No saved scenarios yet
           </h2>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-            Go to the Advisor, save at least two workloads, and come back here
-            to compare them side by side.
+          <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">
+            Save at least two workloads from the Advisor page to compare them
+            here.
           </p>
-          <Link
-            href="/"
-            className="mt-4 inline-block rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:from-blue-700 hover:to-indigo-700"
-          >
+          <Link href="/" className="lab-btn-primary mt-4 inline-block">
             Open Advisor →
           </Link>
         </div>
@@ -255,65 +249,60 @@ export default function CompareClient() {
 
       {scenarioA && scenarioB && (
         <div className="space-y-6">
-          {/* Header Cards */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {[
               {
-                label: "Scenario A",
+                label: "SLOT A",
                 s: scenarioA,
                 badge:
-                  "bg-blue-100 text-blue-800 dark:bg-blue-500/20 dark:text-blue-300",
+                  "border-orange-700/40 bg-orange-100 text-orange-900 dark:border-orange-400/40 dark:bg-orange-500/15 dark:text-orange-300",
               },
               {
-                label: "Scenario B",
+                label: "SLOT B",
                 s: scenarioB,
                 badge:
-                  "bg-indigo-100 text-indigo-800 dark:bg-indigo-500/20 dark:text-indigo-300",
+                  "border-teal-800/40 bg-teal-100 text-teal-900 dark:border-teal-400/40 dark:bg-teal-500/15 dark:text-teal-300",
               },
             ].map(({ label, s, badge }) => (
-              <div
-                key={label}
-                className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-soft dark:border-slate-800 dark:bg-slate-900/90 dark:shadow-soft-dark"
-              >
+              <div key={label} className="lab-card p-5">
                 <div className="flex items-center justify-between gap-2">
                   <span
-                    className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${badge}`}
+                    className={`rounded border px-2 py-0.5 font-mono text-[10px] font-bold ${badge}`}
                   >
                     {label}
                   </span>
                   <Link
                     href={`/scenario/${s.id}`}
-                    className="font-mono text-xs text-blue-600 hover:underline dark:text-blue-400"
+                    className="font-mono text-xs text-orange-700 hover:underline dark:text-orange-400"
                   >
-                    /scenario/{s.id} →
+                    #{s.id} →
                   </Link>
                 </div>
-                <h2 className="mt-2 text-lg font-bold text-slate-900 dark:text-white">
+                <h2 className="mt-2 text-lg font-bold text-stone-900 dark:text-stone-50">
                   {s.name}
                 </h2>
-                <div className="mt-2 flex flex-wrap gap-2 text-xs">
-                  <span className="rounded bg-blue-600 px-2.5 py-0.5 font-semibold text-white">
+                <div className="mt-2 flex flex-wrap gap-2 font-mono text-[11px]">
+                  <span className="rounded border border-stone-900 bg-orange-500 px-2 py-0.5 font-bold text-white dark:text-stone-950">
                     {s.result.recommendation.serviceModel}
                   </span>
-                  <span className="rounded border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-semibold text-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                  <span className="rounded border border-stone-900/20 bg-stone-100 px-2 py-0.5 font-bold text-stone-800 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200">
                     {s.result.recommendation.deploymentModel}
                   </span>
-                  <span className="rounded bg-emerald-50 px-2.5 py-0.5 font-semibold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
-                    Lowest: {formatInr(s.result.costs.cheapestOverall.total)}/mo
+                  <span className="rounded border border-teal-800/30 bg-teal-50 px-2 py-0.5 font-bold text-teal-800 dark:bg-teal-500/15 dark:text-teal-300">
+                    {formatInr(s.result.costs.cheapestOverall.total)}/mo
                   </span>
                 </div>
               </div>
             ))}
           </div>
 
-          {/* Side-by-Side Comparison Table */}
-          <section className="overflow-x-auto rounded-2xl border border-slate-200/80 bg-white p-5 shadow-soft dark:border-slate-800 dark:bg-slate-900/90 dark:shadow-soft-dark sm:p-6">
-            <h3 className="mb-3 text-base font-semibold text-slate-900 dark:text-white">
-              Detailed Side-by-Side Metrics (Delta = B − A)
+          <section className="lab-card overflow-x-auto p-5 sm:p-6">
+            <h3 className="mb-3 font-mono text-xs font-bold uppercase tracking-wider text-stone-700 dark:text-stone-300">
+              Diff Table (Delta = B − A)
             </h3>
             <table className="w-full min-w-[560px] border-collapse text-left">
               <thead>
-                <tr className="border-b border-slate-200 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:border-slate-800 dark:text-slate-400">
+                <tr className="border-b-2 border-stone-900 font-mono text-[10px] font-bold uppercase text-stone-600 dark:border-stone-600 dark:text-stone-400">
                   <th className="py-2 pr-3">Metric</th>
                   <th className="px-3 py-2 text-right">{scenarioA.name}</th>
                   <th className="px-3 py-2 text-right">{scenarioB.name}</th>
@@ -345,7 +334,7 @@ export default function CompareClient() {
                   }
                 />
                 <ComparisonRow
-                  label="Peak / Avg Ratio"
+                  label="Spike Ratio (Peak/Avg)"
                   aText={`${scenarioA.result.costs.traffic.peakToAvgRatio}×`}
                   bText={`${scenarioB.result.costs.traffic.peakToAvgRatio}×`}
                   delta={
@@ -384,21 +373,13 @@ export default function CompareClient() {
                   label="OS-Level Control"
                   aText={scenarioA.input.needsOsControl ? "Yes" : "No"}
                   bText={scenarioB.input.needsOsControl ? "Yes" : "No"}
-                  delta={
-                    <span className="text-xs text-slate-400 dark:text-slate-500">
-                      —
-                    </span>
-                  }
+                  delta={<span className="font-mono text-xs text-stone-400">—</span>}
                 />
                 <ComparisonRow
                   label="Data on Campus"
                   aText={scenarioA.input.dataOnCampus ? "Yes" : "No"}
                   bText={scenarioB.input.dataOnCampus ? "Yes" : "No"}
-                  delta={
-                    <span className="text-xs text-slate-400 dark:text-slate-500">
-                      —
-                    </span>
-                  }
+                  delta={<span className="font-mono text-xs text-stone-400">—</span>}
                 />
                 <ComparisonRow
                   label="On-Demand IaaS / mo"
@@ -461,7 +442,7 @@ export default function CompareClient() {
                   }
                 />
                 <ComparisonRow
-                  label="Over-Provisioning Waste %"
+                  label="Idle Waste %"
                   aText={`${scenarioA.result.elasticity.overProvisioningWastePercent}%`}
                   bText={`${scenarioB.result.elasticity.overProvisioningWastePercent}%`}
                   delta={
@@ -473,7 +454,7 @@ export default function CompareClient() {
                   }
                 />
                 <ComparisonRow
-                  label="Money Saved by Scaling / mo"
+                  label="Scaling Savings / mo"
                   aText={formatInr(
                     scenarioA.result.elasticity.moneySavedPerMonth
                   )}

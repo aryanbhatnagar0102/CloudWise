@@ -195,10 +195,10 @@ npm run start
 
 ## 7. Important Links
 
-- **Live Deployment (Vercel):** `<add-your-vercel-url>`
-- **Health Check:** `<add-your-vercel-url>/health`
+- **Live Deployment (Vercel):** https://cloud-wise-taupe.vercel.app/
+- **Health Check:** https://cloud-wise-taupe.vercel.app/health
 - **GitHub Repository:** `<add-your-github-repo-url>`
-- **Sample Shared Scenario:** `<add-your-vercel-url>/scenario/<id>`
+- **Sample Shared Scenario:** `https://cloud-wise-taupe.vercel.app/scenario/<id>`
 - **Demo Video:** `<add-your-demo-video-link>`
 
 ---

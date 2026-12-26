@@ -20,16 +20,13 @@ export default async function ScenarioPage({ params }) {
     if (err instanceof DatabaseConfigError) {
       return (
         <main className="mx-auto max-w-2xl px-4 py-16 text-center">
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
+          <h1 className="text-2xl font-bold text-stone-900 dark:text-stone-50">
             Database Not Configured
           </h1>
-          <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+          <p className="mt-2 text-sm text-stone-600 dark:text-stone-400">
             {err.message}
           </p>
-          <Link
-            href="/"
-            className="mt-6 inline-block rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:from-blue-700 hover:to-indigo-700"
-          >
+          <Link href="/" className="lab-btn-primary mt-6 inline-block">
             ← Back to Advisor
           </Link>
         </main>

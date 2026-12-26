@@ -1,6 +1,6 @@
 "use client";
 
-export default function ExportPdfButton({ label = "Export PDF Report" }) {
+export default function ExportPdfButton({ label = "Export PDF" }) {
   function handlePrint() {
     window.print();
   }
@@ -9,14 +9,14 @@ export default function ExportPdfButton({ label = "Export PDF Report" }) {
     <button
       type="button"
       onClick={handlePrint}
-      title="Opens print dialog — select 'Save as PDF' for a crisp 2-page A4 vector report"
-      className="no-print inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 shadow-sm transition-all hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+      title="Opens print dialog — choose 'Save as PDF' for a crisp 2-page A4 report"
+      className="no-print lab-btn-secondary inline-flex items-center gap-2"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 20 20"
         fill="currentColor"
-        className="h-4 w-4 text-slate-500 dark:text-slate-400"
+        className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400"
         aria-hidden="true"
       >
         <path

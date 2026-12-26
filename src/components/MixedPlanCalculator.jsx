@@ -20,31 +20,32 @@ export default function MixedPlanCalculator({ input }) {
   const maxTotal = Math.max(1, ...plan.options.map((o) => o.total));
 
   return (
-    <section className="print-avoid-break print-card print-section rounded-2xl border border-slate-200/80 bg-white p-5 shadow-soft dark:border-slate-800 dark:bg-slate-900/90 dark:shadow-soft-dark sm:p-6">
-      <div className="flex flex-wrap items-start justify-between gap-3">
+    <section className="print-avoid-break print-card print-section lab-card p-5 sm:p-6">
+      <div className="flex flex-wrap items-start justify-between gap-3 border-b-2 border-dashed border-stone-300 pb-3 dark:border-stone-700">
         <div>
-          <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
-            Mixed Plan Calculator (Reserved Base + On-Demand Peak)
+          <span className="lab-tag">03 / Mixed Plan Optimizer</span>
+          <h2 className="mt-0.5 text-xl font-bold text-stone-900 dark:text-stone-50">
+            Reserved base + On-Demand bursts
           </h2>
-          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-            Tests every combination from 0 to {plan.peakInstances} reserved{" "}
-            {plan.vmLabel} instance(s) to find the lowest total monthly cost.
+          <p className="mt-0.5 font-mono text-[11px] text-stone-500 dark:text-stone-400">
+            Testing 0 → {plan.peakInstances} reserved {plan.vmLabel} instance(s)
+            for the cheapest bill.
           </p>
         </div>
 
-        <div className="no-print flex flex-wrap gap-1 rounded-xl bg-slate-100 p-1 dark:bg-slate-800/80">
+        <div className="no-print flex flex-wrap gap-1 rounded-lg border-2 border-stone-900/20 bg-[#faf8f4] p-1 dark:border-stone-700 dark:bg-stone-950">
           {vmSizes.map((vm) => (
             <button
               key={vm.id}
               type="button"
               onClick={() => setVmSize(vm.id)}
-              className={`rounded-lg px-2.5 py-1 text-xs font-medium transition-all ${
+              className={`rounded px-2.5 py-1 font-mono text-[11px] font-bold uppercase transition-colors ${
                 vmSize === vm.id
-                  ? "bg-white text-blue-700 shadow-sm dark:bg-slate-950 dark:text-blue-400"
-                  : "text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
+                  ? "bg-stone-900 text-[#f7f4ee] dark:bg-orange-500 dark:text-stone-950"
+                  : "text-stone-600 hover:bg-stone-200 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-stone-100"
               }`}
             >
-              {vm.label.replace("IaaS ", "")}
+              {vm.label.replace("IaaS VM ", "")}
             </button>
           ))}
         </div>
@@ -52,40 +53,40 @@ export default function MixedPlanCalculator({ input }) {
 
       {/* Optimal Mix Callout */}
       <div className="print-gap-tight mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <div className="print-kpi rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5 dark:border-emerald-500/30 dark:bg-emerald-500/10">
-          <div className="text-[10px] font-semibold uppercase tracking-wide text-emerald-800 dark:text-emerald-300">
-            Cheapest Mix
+        <div className="print-kpi rounded-lg border-2 border-teal-800/40 bg-teal-50 p-3 dark:border-teal-500/40 dark:bg-teal-500/10">
+          <div className="font-mono text-[10px] font-bold uppercase text-teal-800 dark:text-teal-300">
+            Sweet Spot Mix
           </div>
-          <div className="print-kpi-value mt-1 text-lg font-bold text-emerald-900 dark:text-emerald-200">
-            {plan.optimal.reservedCount} Reserved + up to{" "}
-            {plan.optimal.maxOnDemandCount} On-Demand
+          <div className="print-kpi-value mt-1 text-base font-bold text-teal-950 dark:text-teal-200">
+            {plan.optimal.reservedCount} Res + ≤{plan.optimal.maxOnDemandCount}{" "}
+            OD
           </div>
-          <div className="mt-0.5 font-mono text-xs text-emerald-800 dark:text-emerald-300">
-            {formatInr(plan.optimal.total)} / month
+          <div className="mt-0.5 font-mono text-xs font-bold text-teal-800 dark:text-teal-300">
+            {formatInr(plan.optimal.total)} / mo
           </div>
         </div>
 
-        <div className="print-soft-bg print-kpi rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-950/60">
-          <div className="text-[10px] font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400">
-            Savings vs 100% On-Demand
+        <div className="print-soft-bg print-kpi rounded-lg border-2 border-stone-900/15 bg-[#faf8f4] p-3 dark:border-stone-700 dark:bg-stone-950/60">
+          <div className="font-mono text-[10px] font-bold uppercase text-stone-600 dark:text-stone-400">
+            vs 100% On-Demand
           </div>
-          <div className="print-kpi-value mt-1 text-xl font-bold text-slate-900 dark:text-white">
+          <div className="print-kpi-value mt-1 font-mono text-xl font-bold tabular-nums text-stone-900 dark:text-stone-50">
             {formatInr(plan.savingsVsOnDemand)}
           </div>
-          <div className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
-            Pure On-Demand: {formatInr(plan.pureOnDemand.total)}/mo
+          <div className="mt-0.5 font-mono text-[10px] text-stone-500 dark:text-stone-400">
+            saved (was {formatInr(plan.pureOnDemand.total)})
           </div>
         </div>
 
-        <div className="print-soft-bg print-kpi rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-950/60">
-          <div className="text-[10px] font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400">
-            Savings vs 100% Reserved
+        <div className="print-soft-bg print-kpi rounded-lg border-2 border-stone-900/15 bg-[#faf8f4] p-3 dark:border-stone-700 dark:bg-stone-950/60">
+          <div className="font-mono text-[10px] font-bold uppercase text-stone-600 dark:text-stone-400">
+            vs 100% Reserved
           </div>
-          <div className="print-kpi-value mt-1 text-xl font-bold text-slate-900 dark:text-white">
+          <div className="print-kpi-value mt-1 font-mono text-xl font-bold tabular-nums text-stone-900 dark:text-stone-50">
             {formatInr(plan.savingsVsReserved)}
           </div>
-          <div className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
-            Pure Reserved: {formatInr(plan.pureReserved.total)}/mo
+          <div className="mt-0.5 font-mono text-[10px] text-stone-500 dark:text-stone-400">
+            saved (was {formatInr(plan.pureReserved.total)})
           </div>
         </div>
       </div>
@@ -94,15 +95,15 @@ export default function MixedPlanCalculator({ input }) {
       <div className="print-hide-scroll print-gap-tight mt-4 overflow-x-auto">
         <table className="print-table w-full min-w-[540px] border-collapse text-left text-xs">
           <thead>
-            <tr className="border-b border-slate-200 text-slate-500 dark:border-slate-800 dark:text-slate-400">
-              <th className="py-2 pr-3">Mix (Reserved / Peak OD)</th>
-              <th className="px-3 py-2 text-right">Reserved Compute</th>
-              <th className="px-3 py-2 text-right">On-Demand Burst</th>
-              <th className="px-3 py-2 text-right">Total / mo</th>
-              <th className="py-2 pl-3">Relative Cost</th>
+            <tr className="border-b-2 border-stone-900 font-mono text-[10px] uppercase text-stone-600 dark:border-stone-600 dark:text-stone-400">
+              <th className="py-2 pr-3">Mix</th>
+              <th className="px-3 py-2 text-right">Reserved</th>
+              <th className="px-3 py-2 text-right">OD Burst</th>
+              <th className="px-3 py-2 text-right">Total/mo</th>
+              <th className="py-2 pl-3">Bar</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80">
+          <tbody className="divide-y divide-stone-200 dark:divide-stone-800">
             {plan.options.map((opt) => {
               const isOptimal = opt.reservedCount === plan.optimal.reservedCount;
               const widthPct = Math.max(4, Math.round((opt.total / maxTotal) * 100));
@@ -112,36 +113,36 @@ export default function MixedPlanCalculator({ input }) {
                   key={opt.reservedCount}
                   className={
                     isOptimal
-                      ? "bg-emerald-50/60 dark:bg-emerald-500/10"
-                      : "hover:bg-slate-50/60 dark:hover:bg-slate-800/40"
+                      ? "bg-teal-50/70 dark:bg-teal-500/10"
+                      : "hover:bg-stone-50 dark:hover:bg-stone-800/40"
                   }
                 >
-                  <td className="py-2 pr-3 font-medium text-slate-900 dark:text-white">
+                  <td className="py-2 pr-3 font-mono font-bold text-stone-900 dark:text-stone-100">
                     <span>
-                      {opt.reservedCount} Res + {opt.maxOnDemandCount} OD
+                      {opt.reservedCount}R + {opt.maxOnDemandCount}OD
                     </span>
                     {isOptimal && (
-                      <span className="print-badge-emerald ml-2 rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-bold uppercase text-white">
-                        Cheapest
+                      <span className="print-badge-teal ml-2 rounded border border-teal-800 bg-teal-600 px-1.5 py-0.5 text-[9px] font-bold uppercase text-white dark:bg-teal-400 dark:text-stone-950">
+                        Best
                       </span>
                     )}
                   </td>
-                  <td className="px-3 py-2 text-right font-mono text-slate-700 dark:text-slate-300">
+                  <td className="px-3 py-2 text-right font-mono tabular-nums text-stone-700 dark:text-stone-300">
                     {formatInr(opt.reservedCompute)}
                   </td>
-                  <td className="px-3 py-2 text-right font-mono text-slate-700 dark:text-slate-300">
+                  <td className="px-3 py-2 text-right font-mono tabular-nums text-stone-700 dark:text-stone-300">
                     {formatInr(opt.onDemandCompute)}
                   </td>
-                  <td className="px-3 py-2 text-right font-mono font-bold text-slate-900 dark:text-white">
+                  <td className="px-3 py-2 text-right font-mono font-bold tabular-nums text-stone-900 dark:text-stone-50">
                     {formatInr(opt.total)}
                   </td>
                   <td className="w-36 py-2 pl-3">
-                    <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                    <div className="h-2 w-full overflow-hidden rounded-sm border border-stone-900/15 bg-stone-100 dark:border-stone-700 dark:bg-stone-950">
                       <div
-                        className={`h-full rounded-full ${
+                        className={`h-full ${
                           isOptimal
-                            ? "bg-emerald-500"
-                            : "bg-gradient-to-r from-blue-500 to-indigo-500"
+                            ? "bg-teal-600 dark:bg-teal-400"
+                            : "bg-stone-800 dark:bg-orange-400/90"
                         }`}
                         style={{ width: `${widthPct}%` }}
                       />

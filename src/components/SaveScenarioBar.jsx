@@ -54,7 +54,7 @@ export default function SaveScenarioBar({ input, defaultName }) {
   }
 
   return (
-    <section className="no-print rounded-2xl border border-slate-200/80 bg-white p-4 shadow-soft transition-colors dark:border-slate-800 dark:bg-slate-900/90 dark:shadow-soft-dark sm:p-5">
+    <section className="no-print lab-card p-4 sm:px-5 sm:py-4">
       <form
         onSubmit={handleSave}
         className="flex flex-col gap-3 sm:flex-row sm:items-end"
@@ -62,9 +62,9 @@ export default function SaveScenarioBar({ input, defaultName }) {
         <div className="flex-1">
           <label
             htmlFor="scenario-name"
-            className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400"
+            className="lab-tag mb-1.5"
           >
-            Save & Share Scenario (Cloud Postgres)
+            Save Snapshot → Cloud Postgres
           </label>
           <input
             id="scenario-name"
@@ -72,49 +72,51 @@ export default function SaveScenarioBar({ input, defaultName }) {
             maxLength={80}
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder={defaultName || "e.g. College ERP Baseline"}
-            className="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 transition-colors focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-950/70 dark:text-slate-100 dark:placeholder-slate-500 dark:focus:border-blue-400 dark:focus:bg-slate-950"
+            placeholder={defaultName || "e.g. Hostel Mess App v1"}
+            className="w-full rounded-lg border-2 border-stone-900/20 bg-[#faf8f4] px-3 py-2 text-sm font-medium text-stone-900 placeholder-stone-400 transition-colors focus:border-stone-900 focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:placeholder-stone-500 dark:focus:border-orange-400"
           />
         </div>
 
         <button
           type="submit"
           disabled={saving}
-          className="rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-blue-500/25 transition-all hover:from-blue-700 hover:to-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+          className="lab-btn-primary py-2.5 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {saving ? "Saving..." : "Save & Get Share Link"}
+          {saving ? "Saving..." : "Save & Share ↗"}
         </button>
       </form>
 
       {error && (
-        <div className="mt-3 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2 text-xs text-red-800 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-300">
+        <div className="mt-3 rounded-lg border-2 border-red-700 bg-red-50 px-3.5 py-2 font-mono text-xs text-red-900 dark:border-red-500/60 dark:bg-red-950/50 dark:text-red-200">
           {error}
         </div>
       )}
 
       {saved && (
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs text-emerald-900 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-200">
-          <div>
-            Saved <strong>{saved.name}</strong>! ID:{" "}
-            <span className="font-mono font-semibold">{saved.id}</span>
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border-2 border-teal-800 bg-teal-50 px-3.5 py-2.5 text-xs text-teal-950 dark:border-teal-500/60 dark:bg-teal-950/40 dark:text-teal-200">
+          <div className="font-mono">
+            Saved <strong>{saved.name}</strong>{" "}
+            <span className="rounded bg-teal-200/80 px-1.5 py-0.5 font-bold text-teal-900 dark:bg-teal-900 dark:text-teal-200">
+              #{saved.id}
+            </span>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={handleCopy}
-              className="rounded-lg border border-emerald-300 bg-white px-2.5 py-1 font-medium text-emerald-800 hover:bg-emerald-100 dark:border-emerald-700 dark:bg-slate-900 dark:text-emerald-300 dark:hover:bg-slate-800"
+              className="rounded-md border border-teal-800 bg-white px-2.5 py-1 font-mono text-[11px] font-bold text-teal-900 hover:bg-teal-100 dark:border-teal-500 dark:bg-stone-900 dark:text-teal-300"
             >
-              {copied ? "Copied!" : "Copy Link"}
+              {copied ? "Copied ✓" : "Copy Link"}
             </button>
             <Link
               href={saved.sharePath}
-              className="rounded-lg bg-emerald-600 px-2.5 py-1 font-semibold text-white hover:bg-emerald-700"
+              className="rounded-md border border-teal-900 bg-teal-700 px-2.5 py-1 font-mono text-[11px] font-bold text-white hover:bg-teal-800"
             >
-              Open Share Page →
+              Open →
             </Link>
             <Link
               href={`/compare?a=${saved.id}`}
-              className="rounded-lg border border-emerald-300 bg-white px-2.5 py-1 font-medium text-emerald-800 hover:bg-emerald-100 dark:border-emerald-700 dark:bg-slate-900 dark:text-emerald-300 dark:hover:bg-slate-800"
+              className="rounded-md border border-teal-800 bg-white px-2.5 py-1 font-mono text-[11px] font-bold text-teal-900 hover:bg-teal-100 dark:border-teal-500 dark:bg-stone-900 dark:text-teal-300"
             >
               Compare
             </Link>

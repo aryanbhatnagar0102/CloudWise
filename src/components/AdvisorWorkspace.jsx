@@ -67,54 +67,55 @@ export default function AdvisorWorkspace() {
   }
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <main className="mx-auto max-w-6xl px-4 py-7 sm:px-6">
       {/* Compact Print-only PDF Report Header (Page 1 top) */}
-      <div className="print-only mb-3 border-b-2 border-slate-800 pb-2">
+      <div className="print-only mb-3 border-b-2 border-stone-900 pb-2">
         <div className="flex items-start justify-between">
           <div>
-            <h1 className="text-xl font-bold text-slate-900">
+            <h1 className="text-xl font-bold text-stone-900">
               {APP_INFO.name} — Scenario Report
             </h1>
-            <p className="text-[11px] text-slate-600">{APP_INFO.subtitle}</p>
+            <p className="text-[11px] text-stone-600">{APP_INFO.subtitle}</p>
           </div>
-          <div className="text-right text-[11px] text-slate-700">
+          <div className="text-right font-mono text-[10px] text-stone-700">
             <div>
               <strong>{APP_INFO.author}</strong> · {APP_INFO.rollNo}
             </div>
             <div>Problem {APP_INFO.problem} · ABES Cloud Hackathon 2026</div>
           </div>
         </div>
-        <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-0.5 text-[11px] text-slate-700">
+        <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-0.5 font-mono text-[10px] text-stone-700">
           <span>
-            Users: <strong>{input.users}</strong>
+            USERS=<strong>{input.users}</strong>
           </span>
           <span>
-            Storage: <strong>{input.storageGb} GB/mo</strong>
+            STORAGE=<strong>{input.storageGb}GB</strong>
           </span>
           <span>
-            Data Out: <strong>{input.dataOutGb} GB/mo</strong>
+            EGRESS=<strong>{input.dataOutGb}GB</strong>
           </span>
           <span>
-            OS Control: <strong>{input.needsOsControl ? "Yes" : "No"}</strong>
+            OS_CTRL=<strong>{input.needsOsControl ? "YES" : "NO"}</strong>
           </span>
           <span>
-            Campus Data: <strong>{input.dataOnCampus ? "Yes" : "No"}</strong>
+            ON_CAMPUS=<strong>{input.dataOnCampus ? "YES" : "NO"}</strong>
           </span>
         </div>
       </div>
 
-      {/* Screen Hero Header */}
-      <div className="no-print mb-6 flex flex-wrap items-center justify-between gap-4">
+      {/* Screen Header — grounded, student-lab style */}
+      <div className="no-print mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-0.5 text-[11px] font-semibold text-blue-700 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-300">
-            ABES Cloud Hackathon 2026 · Problem {APP_INFO.problem}
+          <span className="lab-tag">
+            ABES Cloud Rate-Card Desk · Problem {APP_INFO.problem}
           </span>
-          <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-            {APP_INFO.name} Cost & Architecture Advisor
+          <h1 className="mt-1 text-3xl font-bold leading-tight tracking-tight text-stone-900 dark:text-stone-50 sm:text-4xl">
+            Stop guessing your cloud bill.
           </h1>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-            Compare On-Demand IaaS, Reserved IaaS, PaaS, SaaS, and On-Premise
-            costs using the ABES Cloud rate card.
+          <p className="mt-1.5 max-w-2xl text-sm text-stone-600 dark:text-stone-400">
+            Dial in a 24-hour traffic curve to compare On-Demand, Reserved,
+            PaaS, SaaS, and On-Premise — complete with 1-hour scale-lag SLA
+            breaches and a break-even line.
           </p>
         </div>
         <ExportPdfButton />
@@ -124,7 +125,6 @@ export default function AdvisorWorkspace() {
         <SaveScenarioBar input={payload} defaultName={defaultScenarioName} />
       </div>
 
-      {/* Main grid: on print, collapses to full-width stack without hidden form gap */}
       <div className="print-stack grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
         <div className="no-print lg:col-span-5">
           <WorkloadForm

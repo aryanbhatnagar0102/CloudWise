@@ -3,56 +3,80 @@
 @tailwind utilities;
 
 :root {
-  --bg-page: #f8fafc;
-  --chart-grid: #e2e8f0;
-  --chart-axis: #64748b;
-  --chart-line-active: #0f172a;
+  --dot-color: rgba(28, 25, 23, 0.12);
+  --chart-grid: rgba(28, 25, 23, 0.11);
+  --chart-axis: #57534e;
+  --chart-line-active: #1c1917;
   --chart-breach-dot-stroke: #ffffff;
-  --chart-waste-fill: rgba(245, 158, 11, 0.18);
-  --chart-waste-stroke: rgba(245, 158, 11, 0.4);
-  --chart-hover: rgba(59, 130, 246, 0.12);
-  --chart-breach-bg: rgba(239, 68, 68, 0.11);
-  --chart-breach-bg-hover: rgba(239, 68, 68, 0.22);
-  --chart-hover-neutral: rgba(15, 23, 42, 0.06);
-  --chart-onprem-line: #d97706;
-  --chart-cloud-line: #2563eb;
-  --chart-breakeven: #059669;
+  --chart-waste-fill: rgba(217, 119, 6, 0.16);
+  --chart-waste-stroke: rgba(180, 83, 9, 0.45);
+  --chart-hover: rgba(234, 88, 12, 0.12);
+  --chart-breach-bg: rgba(220, 38, 38, 0.11);
+  --chart-breach-bg-hover: rgba(220, 38, 38, 0.22);
+  --chart-hover-neutral: rgba(28, 25, 23, 0.06);
+  --chart-onprem-line: #b45309;
+  --chart-cloud-line: #0f766e;
+  --chart-breakeven: #ea580c;
+  --chart-bar-ok: #0f766e;
+  --chart-bar-breach: #dc2626;
 }
 
 .dark {
-  --bg-page: #020617;
-  --chart-grid: #1e293b;
-  --chart-axis: #94a3b8;
-  --chart-line-active: #f8fafc;
-  --chart-breach-dot-stroke: #0f172a;
-  --chart-waste-fill: rgba(245, 158, 11, 0.22);
-  --chart-waste-stroke: rgba(251, 191, 36, 0.45);
-  --chart-hover: rgba(96, 165, 250, 0.14);
+  --dot-color: rgba(245, 242, 234, 0.1);
+  --chart-grid: rgba(245, 242, 234, 0.1);
+  --chart-axis: #a8a29e;
+  --chart-line-active: #faf8f4;
+  --chart-breach-dot-stroke: #1c1b18;
+  --chart-waste-fill: rgba(251, 191, 36, 0.18);
+  --chart-waste-stroke: rgba(251, 191, 36, 0.5);
+  --chart-hover: rgba(251, 146, 60, 0.15);
   --chart-breach-bg: rgba(248, 113, 113, 0.16);
   --chart-breach-bg-hover: rgba(248, 113, 113, 0.28);
-  --chart-hover-neutral: rgba(248, 250, 252, 0.08);
-  --chart-onprem-line: #f59e0b;
-  --chart-cloud-line: #60a5fa;
-  --chart-breakeven: #34d399;
+  --chart-hover-neutral: rgba(250, 248, 244, 0.08);
+  --chart-onprem-line: #fbbf24;
+  --chart-cloud-line: #2dd4bf;
+  --chart-breakeven: #fb923c;
+  --chart-bar-ok: #14b8a6;
+  --chart-bar-breach: #f87171;
 }
 
 @layer base {
   body {
-    @apply bg-slate-50 text-slate-900 transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100;
-    background-image: radial-gradient(
-      ellipse 80% 50% at 50% -20%,
-      rgba(59, 130, 246, 0.09),
-      transparent
-    );
-    background-repeat: no-repeat;
+    background-color: #f7f4ee;
+    background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+    background-size: 22px 22px;
+    color: #1c1917;
+    font-feature-settings: "ss01" on, "cv01" on;
+    transition: background-color 0.18s ease, color 0.18s ease;
   }
 
   .dark body {
-    background-image: radial-gradient(
-      ellipse 80% 50% at 50% -20%,
-      rgba(59, 130, 246, 0.16),
-      transparent
-    );
+    background-color: #121110;
+    color: #f5f2ea;
+  }
+
+  ::selection {
+    background-color: #fdba74;
+    color: #1c1917;
+  }
+}
+
+/* Tactile student-lab card & button helpers */
+@layer components {
+  .lab-card {
+    @apply rounded-xl border-2 border-stone-900 bg-white shadow-ink dark:border-stone-700 dark:bg-[#1c1b18] dark:shadow-ink-dark;
+  }
+
+  .lab-tag {
+    @apply inline-block font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-orange-700 dark:text-orange-400;
+  }
+
+  .lab-btn-primary {
+    @apply rounded-lg border-2 border-stone-900 bg-orange-500 px-4 py-2 font-mono text-xs font-bold uppercase tracking-wide text-white shadow-ink-sm transition-all hover:bg-orange-600 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none dark:border-orange-300/60 dark:bg-orange-500 dark:text-stone-950 dark:hover:bg-orange-400;
+  }
+
+  .lab-btn-secondary {
+    @apply rounded-lg border-2 border-stone-900 bg-[#fffdf8] px-3.5 py-2 font-mono text-xs font-semibold uppercase tracking-wide text-stone-900 shadow-ink-sm transition-all hover:bg-stone-100 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none dark:border-stone-600 dark:bg-stone-900 dark:text-stone-100 dark:shadow-ink-dark-sm dark:hover:bg-stone-800;
   }
 }
 
@@ -61,7 +85,7 @@
 }
 
 /* ==========================================================================
-   Compact 2-Page A4 Vector PDF Export (always prints crisp light colors)
+   Compact 2-Page A4 Vector PDF Export (always prints crisp light paper)
    ========================================================================== */
 @page {
   size: A4 portrait;
@@ -69,42 +93,45 @@
 }
 
 @media print {
-  /* Force light mode CSS variables & reset dark class backgrounds for paper */
   :root,
   html,
   html.dark,
   body,
   .dark body {
-    --chart-grid: #e2e8f0 !important;
-    --chart-axis: #475569 !important;
-    --chart-line-active: #0f172a !important;
+    --chart-grid: #d6d3d1 !important;
+    --chart-axis: #44403c !important;
+    --chart-line-active: #1c1917 !important;
     --chart-breach-dot-stroke: #ffffff !important;
-    --chart-waste-fill: rgba(245, 158, 11, 0.18) !important;
-    --chart-waste-stroke: rgba(245, 158, 11, 0.4) !important;
-    --chart-breach-bg: rgba(239, 68, 68, 0.11) !important;
-    --chart-onprem-line: #d97706 !important;
-    --chart-cloud-line: #2563eb !important;
-    --chart-breakeven: #059669 !important;
+    --chart-waste-fill: rgba(217, 119, 6, 0.14) !important;
+    --chart-waste-stroke: rgba(180, 83, 9, 0.45) !important;
+    --chart-breach-bg: rgba(220, 38, 38, 0.1) !important;
+    --chart-onprem-line: #b45309 !important;
+    --chart-cloud-line: #0f766e !important;
+    --chart-breakeven: #ea580c !important;
+    --chart-bar-ok: #0f766e !important;
+    --chart-bar-breach: #dc2626 !important;
     background: #ffffff !important;
     background-image: none !important;
-    color: #0f172a !important;
+    color: #1c1917 !important;
     color-scheme: light !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
 
-  /* Override Tailwind dark surfaces when printing from dark mode */
+  .lab-card,
+  .dark .lab-card,
   .dark section,
   .dark .print-card {
     background-color: #ffffff !important;
-    border-color: #cbd5e1 !important;
-    color: #0f172a !important;
+    border-width: 1.5px !important;
+    border-color: #1c1917 !important;
+    color: #1c1917 !important;
     box-shadow: none !important;
   }
 
   .dark .print-card *,
   .dark main * {
-    border-color: #e2e8f0 !important;
+    border-color: #d6d3d1 !important;
     box-shadow: none !important;
   }
 
@@ -114,28 +141,28 @@
   .dark main strong,
   .dark main td,
   .dark main dd {
-    color: #0f172a !important;
+    color: #1c1917 !important;
   }
 
   .dark main p,
   .dark main th,
   .dark main dt,
   .dark main li {
-    color: #334155 !important;
+    color: #44403c !important;
   }
 
   .dark .print-soft-bg {
-    background-color: #f8fafc !important;
+    background-color: #faf8f4 !important;
   }
 
-  .dark .print-badge-blue {
-    background-color: #2563eb !important;
+  .dark .print-badge-accent {
+    background-color: #ea580c !important;
     color: #ffffff !important;
   }
 
-  .dark .print-badge-emerald {
-    background-color: #d1fae5 !important;
-    color: #065f46 !important;
+  .dark .print-badge-teal {
+    background-color: #ccfbf1 !important;
+    color: #115e59 !important;
   }
 
   .dark .print-badge-red {
@@ -172,11 +199,10 @@
     page-break-inside: avoid !important;
   }
 
-  /* Compact spacing so all sections pack cleanly onto 2 full A4 pages */
   .print-section {
     padding: 10px 14px !important;
     margin-bottom: 10px !important;
-    border-radius: 10px !important;
+    border-radius: 8px !important;
     box-shadow: none !important;
   }
 

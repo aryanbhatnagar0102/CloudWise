@@ -20,8 +20,8 @@ function formatLakhs(amount) {
 }
 
 const CLOUD_OPTIONS = [
-  { key: "onDemandIaas", label: "On-Demand IaaS" },
-  { key: "reservedIaas", label: "Reserved IaaS" },
+  { key: "onDemandIaas", label: "On-Demand" },
+  { key: "reservedIaas", label: "Reserved" },
   { key: "paas", label: "PaaS" },
 ];
 
@@ -41,7 +41,7 @@ export default function BreakEvenChart({ costs }) {
   );
 
   const width = 760;
-  const height = 250;
+  const height = 248;
   const padLeft = 60;
   const padRight = 22;
   const padTop = 22;
@@ -77,29 +77,30 @@ export default function BreakEvenChart({ costs }) {
       : data.points[36];
 
   return (
-    <section className="print-avoid-break print-card print-section rounded-2xl border border-slate-200/80 bg-white p-5 shadow-soft dark:border-slate-800 dark:bg-slate-900/90 dark:shadow-soft-dark sm:p-6">
-      <div className="flex flex-wrap items-start justify-between gap-3">
+    <section className="print-avoid-break print-card print-section lab-card p-5 sm:p-6">
+      <div className="flex flex-wrap items-start justify-between gap-3 border-b-2 border-dashed border-stone-300 pb-3 dark:border-stone-700">
         <div>
-          <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
-            On-Premise vs Cloud Break-Even Chart
+          <span className="lab-tag">05 / Buy vs Rent Crossover</span>
+          <h2 className="mt-0.5 text-xl font-bold text-stone-900 dark:text-stone-50">
+            On-Premise vs Cloud break-even
           </h2>
-          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-            Cumulative cash-flow over 48 months ({data.onPremServers} server(s):{" "}
+          <p className="mt-0.5 font-mono text-[11px] text-stone-500 dark:text-stone-400">
+            48-mo cumulative · {data.onPremServers} server(s) ·{" "}
             {formatInr(data.upfrontTotal)} upfront +{" "}
-            {formatInr(data.onPremMonthlyRunning)}/mo power & upkeep).
+            {formatInr(data.onPremMonthlyRunning)}/mo power
           </p>
         </div>
 
-        <div className="no-print flex flex-wrap gap-1 rounded-xl bg-slate-100 p-1 dark:bg-slate-800/80">
+        <div className="no-print flex flex-wrap gap-1 rounded-lg border-2 border-stone-900/20 bg-[#faf8f4] p-1 dark:border-stone-700 dark:bg-stone-950">
           {CLOUD_OPTIONS.map((opt) => (
             <button
               key={opt.key}
               type="button"
               onClick={() => setCloudModelKey(opt.key)}
-              className={`rounded-lg px-2.5 py-1 text-xs font-medium transition-all ${
+              className={`rounded px-2.5 py-1 font-mono text-[11px] font-bold uppercase transition-colors ${
                 cloudModelKey === opt.key
-                  ? "bg-white text-blue-700 shadow-sm dark:bg-slate-950 dark:text-blue-400"
-                  : "text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
+                  ? "bg-stone-900 text-[#f7f4ee] dark:bg-orange-500 dark:text-stone-950"
+                  : "text-stone-600 hover:bg-stone-200 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-stone-100"
               }`}
             >
               {opt.label}
@@ -108,77 +109,59 @@ export default function BreakEvenChart({ costs }) {
         </div>
       </div>
 
-      {/* KPI Cards */}
+      {/* KPI Strip */}
       <div className="print-gap-tight mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <div className="print-soft-bg print-kpi rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-950/60">
-          <div className="text-[10px] font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400">
-            Upfront Hardware Cost
+        <div className="print-soft-bg print-kpi rounded-lg border-2 border-stone-900/15 bg-[#faf8f4] p-3 dark:border-stone-700 dark:bg-stone-950/60">
+          <div className="font-mono text-[10px] font-bold uppercase text-stone-600 dark:text-stone-400">
+            Upfront Hardware
           </div>
-          <div className="print-kpi-value mt-1 text-xl font-bold text-slate-900 dark:text-white">
+          <div className="print-kpi-value mt-1 font-mono text-xl font-bold tabular-nums text-stone-900 dark:text-stone-50">
             {formatInr(data.upfrontTotal)}
           </div>
-          <div className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
-            {data.onPremServers} × VM-Large equivalent
+          <div className="mt-0.5 text-[11px] text-stone-500 dark:text-stone-400">
+            {data.onPremServers} × VM-Large equiv.
           </div>
         </div>
 
         <div
-          className={`print-kpi rounded-xl border p-3.5 ${
+          className={`print-kpi rounded-lg border-2 p-3 ${
             data.breaksEvenInHorizon
-              ? "border-emerald-200 bg-emerald-50/70 dark:border-emerald-500/30 dark:bg-emerald-500/10"
-              : "border-amber-200 bg-amber-50/70 dark:border-amber-500/30 dark:bg-amber-500/10"
+              ? "border-orange-600/50 bg-orange-50 dark:border-orange-400/40 dark:bg-orange-500/10"
+              : "border-amber-700/40 bg-amber-50 dark:border-amber-500/40 dark:bg-amber-500/10"
           }`}
         >
-          <div
-            className={`text-[10px] font-semibold uppercase tracking-wide ${
-              data.breaksEvenInHorizon
-                ? "text-emerald-800 dark:text-emerald-300"
-                : "text-amber-800 dark:text-amber-300"
-            }`}
-          >
+          <div className="font-mono text-[10px] font-bold uppercase text-orange-800 dark:text-orange-300">
             Break-Even Month
           </div>
-          <div
-            className={`print-kpi-value mt-1 text-xl font-bold ${
-              data.breaksEvenInHorizon
-                ? "text-emerald-900 dark:text-emerald-200"
-                : "text-amber-900 dark:text-amber-200"
-            }`}
-          >
+          <div className="print-kpi-value mt-1 font-mono text-xl font-bold tabular-nums text-stone-900 dark:text-orange-200">
             {data.exactBreakEvenMonth === null
               ? "Never"
               : `Month ${data.breakEvenMonth}`}
           </div>
-          <div
-            className={`mt-0.5 text-[11px] ${
-              data.breaksEvenInHorizon
-                ? "text-emerald-700 dark:text-emerald-400"
-                : "text-amber-700 dark:text-amber-400"
-            }`}
-          >
+          <div className="mt-0.5 font-mono text-[10px] text-stone-600 dark:text-orange-300/80">
             {data.exactBreakEvenMonth === null
-              ? `${data.cloudLabel} is cheaper than power/upkeep`
-              : `Exact crossover: ${data.exactBreakEvenMonth} months`}
+              ? "cloud < monthly upkeep"
+              : `exact: ${data.exactBreakEvenMonth} mo`}
           </div>
         </div>
 
-        <div className="print-kpi rounded-xl border border-blue-200 bg-blue-50/60 p-3.5 dark:border-blue-500/30 dark:bg-blue-500/10">
-          <div className="text-[10px] font-semibold uppercase tracking-wide text-blue-800 dark:text-blue-300">
-            48-Month Difference
+        <div className="print-kpi rounded-lg border-2 border-teal-800/40 bg-teal-50 p-3 dark:border-teal-500/40 dark:bg-teal-500/10">
+          <div className="font-mono text-[10px] font-bold uppercase text-teal-800 dark:text-teal-300">
+            48-Month Verdict
           </div>
-          <div className="print-kpi-value mt-1 text-xl font-bold text-blue-900 dark:text-blue-200">
+          <div className="print-kpi-value mt-1 font-mono text-xl font-bold tabular-nums text-teal-950 dark:text-teal-200">
             {data.finalNetSavingsWithOnPrem >= 0
-              ? `On-Prem saves ${formatLakhs(data.finalNetSavingsWithOnPrem)}`
-              : `Cloud saves ${formatLakhs(-data.finalNetSavingsWithOnPrem)}`}
+              ? `On-Prem +${formatLakhs(data.finalNetSavingsWithOnPrem)}`
+              : `Cloud +${formatLakhs(-data.finalNetSavingsWithOnPrem)}`}
           </div>
-          <div className="mt-0.5 text-[11px] text-blue-700 dark:text-blue-400">
+          <div className="mt-0.5 text-[11px] text-teal-800/80 dark:text-teal-400">
             vs {data.cloudLabel} ({formatInr(data.cloudMonthlyTotal)}/mo)
           </div>
         </div>
       </div>
 
-      {/* SVG Cumulative Spend Chart */}
-      <div className="print-soft-bg print-chart-wrap print-hide-scroll mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50/50 p-3 dark:border-slate-800 dark:bg-slate-950/60">
+      {/* SVG Chart */}
+      <div className="print-soft-bg print-chart-wrap print-hide-scroll mt-4 overflow-x-auto rounded-lg border-2 border-stone-900/15 bg-[#faf8f4] p-3 dark:border-stone-700 dark:bg-stone-950">
         <svg
           viewBox={`0 0 ${width} ${height}`}
           className="print-chart-svg h-auto w-full min-w-[600px] select-none"
@@ -200,6 +183,7 @@ export default function BreakEvenChart({ costs }) {
                 y={yPos(tick) + 4}
                 textAnchor="end"
                 fontSize="10"
+                fontFamily="monospace"
                 style={{ fill: "var(--chart-axis)" }}
               >
                 {formatLakhs(tick)}
@@ -214,6 +198,7 @@ export default function BreakEvenChart({ costs }) {
               y={height - 10}
               textAnchor="middle"
               fontSize="10"
+              fontFamily="monospace"
               style={{ fill: "var(--chart-axis)" }}
             >
               M{m}
@@ -233,16 +218,17 @@ export default function BreakEvenChart({ costs }) {
               />
               <text
                 x={Math.min(
-                  width - padRight - 44,
-                  Math.max(padLeft + 44, xPos(data.exactBreakEvenMonth))
+                  width - padRight - 46,
+                  Math.max(padLeft + 46, xPos(data.exactBreakEvenMonth))
                 )}
                 y={padTop - 6}
                 textAnchor="middle"
                 fontSize="10"
+                fontFamily="monospace"
                 fontWeight="bold"
                 style={{ fill: "var(--chart-breakeven)" }}
               >
-                Break-even: M{data.breakEvenMonth}
+                CROSS M{data.breakEvenMonth}
               </text>
             </g>
           )}
@@ -251,14 +237,14 @@ export default function BreakEvenChart({ costs }) {
             d={onPremPath}
             fill="none"
             style={{ stroke: "var(--chart-onprem-line)" }}
-            strokeWidth="2.5"
+            strokeWidth="2.8"
             strokeLinejoin="round"
           />
           <path
             d={cloudPath}
             fill="none"
             style={{ stroke: "var(--chart-cloud-line)" }}
-            strokeWidth="2.5"
+            strokeWidth="2.8"
             strokeLinejoin="round"
           />
 
@@ -266,7 +252,7 @@ export default function BreakEvenChart({ costs }) {
             <circle
               cx={xPos(data.exactBreakEvenMonth)}
               cy={yPos(data.exactBreakEvenMonth * data.cloudMonthlyTotal)}
-              r="5"
+              r="5.5"
               style={{
                 fill: "var(--chart-breakeven)",
                 stroke: "var(--chart-breach-dot-stroke)",
@@ -298,45 +284,38 @@ export default function BreakEvenChart({ costs }) {
           })}
         </svg>
 
-        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 px-2 text-xs text-slate-600 dark:text-slate-300">
+        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 px-2 font-mono text-[11px] text-stone-600 dark:text-stone-300">
           <span className="flex items-center gap-1.5">
-            <span className="inline-block h-0.5 w-4 bg-amber-500" />
-            On-Premise Cumulative
+            <span className="inline-block h-0.5 w-4 bg-amber-700 dark:bg-amber-400" />
+            On-Premise
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="inline-block h-0.5 w-4 bg-blue-600 dark:bg-blue-400" />
-            {data.cloudLabel} Cumulative
+            <span className="inline-block h-0.5 w-4 bg-teal-700 dark:bg-teal-400" />
+            {data.cloudLabel}
           </span>
           {data.breaksEvenInHorizon && (
             <span className="flex items-center gap-1.5">
-              <span className="inline-block h-2.5 w-2.5 rounded-full bg-emerald-500" />
-              Break-even crossover (Month {data.breakEvenMonth})
+              <span className="inline-block h-2.5 w-2.5 rounded-full bg-orange-600 dark:bg-orange-400" />
+              Crossover (M{data.breakEvenMonth})
             </span>
           )}
         </div>
       </div>
 
-      {/* Readout bar */}
       {inspected && (
-        <div className="print-soft-bg print-gap-tight mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-xs text-slate-700 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-300">
-          <span className="font-semibold">Month {inspected.month} Cumulative</span>
-          <div className="flex flex-wrap gap-x-4 gap-y-1 font-mono">
+        <div className="print-soft-bg print-gap-tight mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border-2 border-stone-900/15 bg-[#faf8f4] px-3.5 py-2 font-mono text-xs text-stone-800 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-300">
+          <span className="font-bold">[MONTH {inspected.month}]</span>
+          <div className="flex flex-wrap gap-x-4 gap-y-1 tabular-nums">
             <span className="text-amber-800 dark:text-amber-300">
-              On-Prem: {formatInr(inspected.onPremCumulative)}
+              ONPREM:{formatInr(inspected.onPremCumulative)}
             </span>
-            <span className="text-blue-800 dark:text-blue-300">
-              {data.cloudLabel}: {formatInr(inspected.cloudCumulative)}
+            <span className="text-teal-800 dark:text-teal-300">
+              CLOUD:{formatInr(inspected.cloudCumulative)}
             </span>
-            <span
-              className={
-                inspected.netSavingsWithOnPrem >= 0
-                  ? "font-semibold text-emerald-700 dark:text-emerald-300"
-                  : "font-semibold text-blue-700 dark:text-blue-300"
-              }
-            >
+            <span className="font-bold">
               {inspected.netSavingsWithOnPrem >= 0
-                ? `On-Prem cheaper by ${formatInr(inspected.netSavingsWithOnPrem)}`
-                : `Cloud cheaper by ${formatInr(-inspected.netSavingsWithOnPrem)}`}
+                ? `BUY saves ${formatInr(inspected.netSavingsWithOnPrem)}`
+                : `RENT saves ${formatInr(-inspected.netSavingsWithOnPrem)}`}
             </span>
           </div>
         </div>

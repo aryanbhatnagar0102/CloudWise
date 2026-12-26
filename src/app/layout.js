@@ -1,7 +1,20 @@
 import "./globals.css";
+import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import { APP_INFO } from "@/config/cloudConfig";
 import Navbar from "@/components/Navbar";
 import { ThemeProvider } from "@/components/ThemeProvider";
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-space",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-jetbrains",
+});
 
 export const metadata = {
   title: `${APP_INFO.name} — ${APP_INFO.subtitle}`,
@@ -9,7 +22,6 @@ export const metadata = {
     "ABES Engineering College Cloud Hackathon 2026 (Problem 2) — Cloud service-model, deployment-model, and cost advisor.",
 };
 
-// Runs before hydration so dark mode never flashes white on page load
 const themeInitScript = `
 (function () {
   try {
@@ -26,11 +38,15 @@ const themeInitScript = `
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-screen antialiased">
+      <body className="min-h-screen font-sans antialiased">
         <ThemeProvider>
           <Navbar />
           {children}

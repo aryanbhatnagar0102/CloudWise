@@ -6,17 +6,17 @@ function ToggleField({ id, label, description, checked, onChange }) {
   return (
     <label
       htmlFor={id}
-      className={`flex cursor-pointer items-start justify-between gap-4 rounded-xl border p-3.5 transition-all ${
+      className={`flex cursor-pointer items-start justify-between gap-4 rounded-lg border-2 p-3 transition-all ${
         checked
-          ? "border-blue-300 bg-blue-50/70 dark:border-blue-500/50 dark:bg-blue-500/10"
-          : "border-slate-200 bg-slate-50/40 hover:bg-slate-100/70 dark:border-slate-800 dark:bg-slate-950/50 dark:hover:bg-slate-800/60"
+          ? "border-stone-900 bg-amber-100/70 shadow-ink-sm dark:border-orange-400/70 dark:bg-orange-500/15"
+          : "border-stone-900/15 bg-[#faf8f4] hover:border-stone-900/40 dark:border-stone-800 dark:bg-stone-950/70 dark:hover:border-stone-600"
       }`}
     >
       <div>
-        <div className="text-sm font-medium text-slate-900 dark:text-slate-100">
+        <div className="text-sm font-bold text-stone-900 dark:text-stone-100">
           {label}
         </div>
-        <div className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+        <div className="mt-0.5 text-xs text-stone-600 dark:text-stone-400">
           {description}
         </div>
       </div>
@@ -28,8 +28,8 @@ function ToggleField({ id, label, description, checked, onChange }) {
           onChange={(e) => onChange(e.target.checked)}
           className="peer sr-only"
         />
-        <div className="h-5 w-9 rounded-full bg-slate-300 transition-colors peer-checked:bg-blue-600 dark:bg-slate-700" />
-        <div className="absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white shadow transition-transform peer-checked:translate-x-4" />
+        <div className="h-5 w-9 rounded-full border-2 border-stone-900 bg-stone-200 transition-colors peer-checked:bg-orange-500 dark:border-stone-500 dark:bg-stone-800 dark:peer-checked:bg-orange-500" />
+        <div className="absolute left-[3px] top-[3px] h-3.5 w-3.5 rounded-full border border-stone-900 bg-white transition-transform peer-checked:translate-x-4 dark:border-stone-950" />
       </div>
     </label>
   );
@@ -45,20 +45,21 @@ export default function WorkloadForm({
   const maxRps = Math.max(1, ...input.trafficCurve);
 
   return (
-    <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-soft transition-colors dark:border-slate-800 dark:bg-slate-900/90 dark:shadow-soft-dark sm:p-6">
-      <div className="mb-5">
-        <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
-          Workload Inputs
+    <section className="lab-card p-5 sm:p-6">
+      <div className="mb-4 border-b-2 border-dashed border-stone-300 pb-3 dark:border-stone-700">
+        <span className="lab-tag">01 / Workload Sheet</span>
+        <h2 className="mt-0.5 text-xl font-bold text-stone-900 dark:text-stone-50">
+          Tune your traffic
         </h2>
-        <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">
-          Pick a preset or fine-tune any parameter and hourly request rate.
+        <p className="mt-0.5 text-xs text-stone-500 dark:text-stone-400">
+          Click a campus preset or tweak any single hour below.
         </p>
       </div>
 
       {/* Presets */}
       <div className="mb-5">
-        <span className="mb-2 block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-          Traffic Presets
+        <span className="mb-2 block font-mono text-[10px] font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+          Quick Presets
         </span>
         <div className="grid grid-cols-2 gap-2">
           {TRAFFIC_PRESETS.map((preset) => {
@@ -68,14 +69,20 @@ export default function WorkloadForm({
                 key={preset.id}
                 type="button"
                 onClick={() => onPresetSelect(preset)}
-                className={`rounded-xl border px-3 py-2.5 text-left transition-all ${
+                className={`rounded-lg border-2 px-3 py-2 text-left transition-all ${
                   isSelected
-                    ? "border-blue-500 bg-blue-50/90 text-blue-950 ring-1 ring-blue-500 dark:border-blue-400 dark:bg-blue-500/15 dark:text-blue-100 dark:ring-blue-400/50"
-                    : "border-slate-200 bg-slate-50/40 text-slate-700 hover:border-slate-300 hover:bg-slate-100/70 dark:border-slate-800 dark:bg-slate-950/50 dark:text-slate-200 dark:hover:border-slate-700 dark:hover:bg-slate-800/70"
+                    ? "border-stone-900 bg-stone-900 text-[#f7f4ee] shadow-ink-sm dark:border-orange-400 dark:bg-orange-500 dark:text-stone-950"
+                    : "border-stone-900/20 bg-[#faf8f4] text-stone-800 hover:border-stone-900 dark:border-stone-700 dark:bg-stone-950/60 dark:text-stone-200 dark:hover:border-stone-500"
                 }`}
               >
-                <div className="text-xs font-semibold">{preset.name}</div>
-                <div className="mt-0.5 line-clamp-1 text-[11px] text-slate-500 dark:text-slate-400">
+                <div className="text-xs font-bold">{preset.name}</div>
+                <div
+                  className={`mt-0.5 line-clamp-1 text-[10px] ${
+                    isSelected
+                      ? "text-stone-300 dark:text-stone-900/80"
+                      : "text-stone-500 dark:text-stone-400"
+                  }`}
+                >
                   {preset.description}
                 </div>
               </button>
@@ -86,63 +93,29 @@ export default function WorkloadForm({
 
       {/* Core Numeric Inputs */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <div>
-          <label
-            htmlFor="users"
-            className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300"
-          >
-            Users
-          </label>
-          <input
-            id="users"
-            type="number"
-            min={0}
-            step={10}
-            value={input.users}
-            onChange={(e) => onFieldChange("users", Number(e.target.value) || 0)}
-            className="w-full rounded-xl border border-slate-300 bg-slate-50/40 px-3 py-2 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-950/70 dark:text-slate-100 dark:focus:border-blue-400"
-          />
-        </div>
-
-        <div>
-          <label
-            htmlFor="storageGb"
-            className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300"
-          >
-            Storage (GB/mo)
-          </label>
-          <input
-            id="storageGb"
-            type="number"
-            min={0}
-            step={10}
-            value={input.storageGb}
-            onChange={(e) =>
-              onFieldChange("storageGb", Number(e.target.value) || 0)
-            }
-            className="w-full rounded-xl border border-slate-300 bg-slate-50/40 px-3 py-2 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-950/70 dark:text-slate-100 dark:focus:border-blue-400"
-          />
-        </div>
-
-        <div>
-          <label
-            htmlFor="dataOutGb"
-            className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300"
-          >
-            Data Out (GB/mo)
-          </label>
-          <input
-            id="dataOutGb"
-            type="number"
-            min={0}
-            step={10}
-            value={input.dataOutGb}
-            onChange={(e) =>
-              onFieldChange("dataOutGb", Number(e.target.value) || 0)
-            }
-            className="w-full rounded-xl border border-slate-300 bg-slate-50/40 px-3 py-2 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-950/70 dark:text-slate-100 dark:focus:border-blue-400"
-          />
-        </div>
+        {[
+          { id: "users", label: "Users", val: input.users },
+          { id: "storageGb", label: "Storage GB", val: input.storageGb },
+          { id: "dataOutGb", label: "Data Out GB", val: input.dataOutGb },
+        ].map((f) => (
+          <div key={f.id}>
+            <label
+              htmlFor={f.id}
+              className="mb-1 block font-mono text-[10px] font-bold uppercase tracking-wider text-stone-600 dark:text-stone-400"
+            >
+              {f.label}
+            </label>
+            <input
+              id={f.id}
+              type="number"
+              min={0}
+              step={10}
+              value={f.val}
+              onChange={(e) => onFieldChange(f.id, Number(e.target.value) || 0)}
+              className="w-full rounded-lg border-2 border-stone-900/20 bg-[#faf8f4] px-3 py-2 font-mono text-sm font-semibold tabular-nums text-stone-900 focus:border-stone-900 focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:focus:border-orange-400"
+            />
+          </div>
+        ))}
       </div>
 
       {/* Requirement Toggles */}
@@ -150,45 +123,47 @@ export default function WorkloadForm({
         <ToggleField
           id="needsOsControl"
           label="Need OS-level control"
-          description="Custom kernel, system packages, SSH access, or legacy runtime."
+          description="Custom kernel, SSH access, or legacy packages."
           checked={input.needsOsControl}
           onChange={(val) => onFieldChange("needsOsControl", val)}
         />
         <ToggleField
           id="dataOnCampus"
           label="Data must stay on campus"
-          description="Strict local data residency / institutional compliance rule."
+          description="Strict local college residency / compliance."
           checked={input.dataOnCampus}
           onChange={(val) => onFieldChange("dataOnCampus", val)}
         />
       </div>
 
       {/* 24-Hour Traffic Curve Editor */}
-      <div className="mt-6 border-t border-slate-100 pt-5 dark:border-slate-800">
+      <div className="mt-5 border-t-2 border-dashed border-stone-300 pt-4 dark:border-stone-700">
         <div className="mb-2 flex items-center justify-between">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            24-Hour Traffic Curve (req/sec)
+          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+            24-Hour Load (req/sec)
           </span>
-          <span className="text-xs text-slate-500 dark:text-slate-400">
-            Peak:{" "}
-            <strong className="text-slate-900 dark:text-white">
-              {maxRps} req/s
-            </strong>
+          <span className="rounded border border-stone-900/20 bg-amber-100 px-1.5 py-0.5 font-mono text-[10px] font-bold text-stone-900 dark:border-amber-500/40 dark:bg-amber-500/15 dark:text-amber-300">
+            MAX {maxRps} RPS
           </span>
         </div>
 
-        {/* Mini visual bar strip */}
+        {/* Mini tape-style bar strip */}
         <div
-          className="mb-3 flex h-16 items-end gap-0.5 rounded-xl border border-slate-100 bg-slate-50 p-2 dark:border-slate-800 dark:bg-slate-950/70"
+          className="mb-3 flex h-16 items-end gap-[3px] rounded-lg border-2 border-stone-900/15 bg-[#faf8f4] p-2 dark:border-stone-700 dark:bg-stone-950"
           aria-hidden="true"
         >
           {input.trafficCurve.map((rps, hour) => {
-            const heightPct = Math.max(4, Math.round((rps / maxRps) * 100));
+            const heightPct = Math.max(5, Math.round((rps / maxRps) * 100));
+            const isHot = rps >= maxRps * 0.75;
             return (
               <div
                 key={hour}
                 title={`${String(hour).padStart(2, "0")}:00 — ${rps} req/s`}
-                className="flex-1 rounded-t bg-gradient-to-t from-blue-600 to-indigo-400 transition-all dark:from-blue-500 dark:to-cyan-400"
+                className={`flex-1 rounded-t-[2px] transition-all ${
+                  isHot
+                    ? "bg-orange-500 dark:bg-orange-400"
+                    : "bg-teal-700/80 dark:bg-teal-400/75"
+                }`}
                 style={{ height: `${heightPct}%` }}
               />
             );
@@ -201,9 +176,9 @@ export default function WorkloadForm({
             <div key={hour} className="flex flex-col">
               <label
                 htmlFor={`hour-${hour}`}
-                className="text-[10px] font-medium text-slate-500 dark:text-slate-400"
+                className="font-mono text-[9px] font-semibold text-stone-500 dark:text-stone-400"
               >
-                {String(hour).padStart(2, "0")}:00
+                {String(hour).padStart(2, "0")}h
               </label>
               <input
                 id={`hour-${hour}`}
@@ -211,7 +186,7 @@ export default function WorkloadForm({
                 min={0}
                 value={rps}
                 onChange={(e) => onHourChange(hour, Number(e.target.value) || 0)}
-                className="w-full rounded-lg border border-slate-200 bg-slate-50/50 px-1.5 py-1 text-center font-mono text-xs text-slate-800 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-500/30 dark:border-slate-700 dark:bg-slate-950/70 dark:text-slate-200 dark:focus:border-blue-400"
+                className="w-full rounded border border-stone-900/20 bg-[#faf8f4] px-1 py-1 text-center font-mono text-xs font-semibold tabular-nums text-stone-900 focus:border-stone-900 focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-stone-950 dark:text-stone-200 dark:focus:border-orange-400"
               />
             </div>
           ))}

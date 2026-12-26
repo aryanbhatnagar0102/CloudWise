@@ -41,7 +41,7 @@ export default function BreakEvenChart({ costs }) {
   );
 
   const width = 760;
-  const height = 240;
+  const height = 220;
   const padLeft = 52;
   const padRight = 18;
   const padTop = 20;
@@ -114,7 +114,7 @@ export default function BreakEvenChart({ costs }) {
           <div className="text-xs text-zinc-500 dark:text-zinc-400">
             Upfront hardware
           </div>
-          <div className="print-kpi-value mt-0.5 font-mono text-xl font-semibold tabular-nums text-zinc-900 dark:text-white">
+          <div className="print-kpi-value mt-0.5 text-xl font-semibold tabular-nums text-zinc-900 dark:text-white">
             {formatInr(data.upfrontTotal)}
           </div>
           <div className="text-[11px] text-zinc-400 dark:text-zinc-500">
@@ -126,7 +126,7 @@ export default function BreakEvenChart({ costs }) {
           <div className="text-xs text-zinc-500 dark:text-zinc-400">
             Break-even point
           </div>
-          <div className="print-kpi-value mt-0.5 font-mono text-xl font-semibold tabular-nums text-zinc-900 dark:text-white">
+          <div className="print-kpi-value mt-0.5 text-xl font-semibold tabular-nums text-zinc-900 dark:text-white">
             {data.exactBreakEvenMonth === null
               ? "Never"
               : `Month ${data.breakEvenMonth}`}
@@ -142,7 +142,7 @@ export default function BreakEvenChart({ costs }) {
           <div className="text-xs text-zinc-500 dark:text-zinc-400">
             48-month difference
           </div>
-          <div className="print-kpi-value mt-0.5 font-mono text-xl font-semibold tabular-nums text-teal-700 dark:text-teal-400">
+          <div className="print-kpi-value mt-0.5 text-xl font-semibold tabular-nums text-teal-700 dark:text-teal-400">
             {data.finalNetSavingsWithOnPrem >= 0
               ? `On-prem saves ${formatLakhs(data.finalNetSavingsWithOnPrem)}`
               : `Cloud saves ${formatLakhs(-data.finalNetSavingsWithOnPrem)}`}

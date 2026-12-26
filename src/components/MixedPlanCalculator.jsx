@@ -72,10 +72,10 @@ export default function MixedPlanCalculator({ input }) {
           <div className="text-xs text-zinc-500 dark:text-zinc-400">
             vs 100% on-demand
           </div>
-          <div className="print-kpi-value mt-0.5 font-mono text-base font-semibold tabular-nums text-zinc-900 dark:text-white">
+          <div className="print-kpi-value mt-0.5 text-base font-semibold tabular-nums text-zinc-900 dark:text-white">
             Save {formatInr(plan.savingsVsOnDemand)}
           </div>
-          <div className="font-mono text-xs tabular-nums text-zinc-400 dark:text-zinc-500">
+          <div className="text-xs tabular-nums text-zinc-400 dark:text-zinc-500">
             {formatInr(plan.pureOnDemand.total)}/mo
           </div>
         </div>
@@ -84,10 +84,10 @@ export default function MixedPlanCalculator({ input }) {
           <div className="text-xs text-zinc-500 dark:text-zinc-400">
             vs 100% reserved
           </div>
-          <div className="print-kpi-value mt-0.5 font-mono text-base font-semibold tabular-nums text-zinc-900 dark:text-white">
+          <div className="print-kpi-value mt-0.5 text-base font-semibold tabular-nums text-zinc-900 dark:text-white">
             Save {formatInr(plan.savingsVsReserved)}
           </div>
-          <div className="font-mono text-xs tabular-nums text-zinc-400 dark:text-zinc-500">
+          <div className="text-xs tabular-nums text-zinc-400 dark:text-zinc-500">
             {formatInr(plan.pureReserved.total)}/mo
           </div>
         </div>

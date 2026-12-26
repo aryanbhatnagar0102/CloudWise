@@ -22,7 +22,7 @@
 }
 
 .dark {
-  --chart-grid: rgba(255, 255, 255, 0.08);
+  --chart-grid: rgba(255, 255, 255, 0.07);
   --chart-axis: #a1a1aa;
   --chart-line-active: #f4f4f5;
   --chart-breach-dot-stroke: #111113;
@@ -42,7 +42,18 @@
 
 @layer base {
   body {
-    @apply bg-[#fafafa] text-zinc-900 antialiased transition-colors duration-150 dark:bg-[#09090b] dark:text-zinc-100;
+    @apply bg-[#f8f9fa] text-zinc-900 antialiased transition-colors duration-150 dark:bg-[#0b0c0e] dark:text-zinc-100;
+  }
+
+  /* Hide clunky white native browser number spinners */
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
   }
 
   ::selection {
@@ -52,19 +63,23 @@
 
 @layer components {
   .cw-surface {
-    @apply rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-[#111113];
+    @apply rounded-xl border border-zinc-200/90 bg-white dark:border-zinc-800/90 dark:bg-[#121316];
   }
 
   .cw-input {
-    @apply w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 placeholder-zinc-400 transition-colors focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/15 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 dark:placeholder-zinc-500 dark:focus:border-teal-400 dark:focus:ring-teal-400/20;
+    @apply w-full rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-sm text-zinc-900 placeholder-zinc-400 transition-colors focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/15 dark:border-zinc-800 dark:bg-[#0b0c0e] dark:text-zinc-100 dark:placeholder-zinc-500 dark:focus:border-teal-400 dark:focus:ring-teal-400/20;
   }
 
   .cw-btn-primary {
-    @apply inline-flex items-center justify-center rounded-lg bg-teal-700 px-3.5 py-2 text-sm font-medium text-white transition-colors hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-teal-400 dark:text-zinc-950 dark:hover:bg-teal-300;
+    @apply inline-flex items-center justify-center rounded-lg bg-teal-700 px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-teal-400 dark:text-zinc-950 dark:hover:bg-teal-300;
   }
 
   .cw-btn-ghost {
-    @apply inline-flex items-center justify-center rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50 hover:text-zinc-950 dark:border-zinc-800 dark:bg-[#111113] dark:text-zinc-300 dark:hover:bg-zinc-900 dark:hover:text-white;
+    @apply inline-flex items-center justify-center rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-50 hover:text-zinc-950 dark:border-zinc-800 dark:bg-[#121316] dark:text-zinc-300 dark:hover:bg-zinc-900 dark:hover:text-white;
+  }
+
+  .cw-range {
+    @apply h-1.5 w-full cursor-pointer appearance-none rounded-full bg-zinc-200 accent-teal-600 dark:bg-zinc-800 dark:accent-teal-400;
   }
 }
 
@@ -73,7 +88,7 @@
 }
 
 /* ==========================================================================
-   Compact 2-Page A4 Vector PDF Export (always prints crisp light paper)
+   Compact 2-Page A4 Vector PDF Export (prints ALL tabs even when hidden)
    ========================================================================== */
 @page {
   size: A4 portrait;
@@ -137,10 +152,6 @@
     color: #52525b !important;
   }
 
-  .dark .print-soft-bg {
-    background-color: #fafafa !important;
-  }
-
   .dark .print-badge-teal {
     background-color: #ccfbf1 !important;
     color: #115e59 !important;
@@ -153,6 +164,11 @@
   }
 
   .print-only {
+    display: block !important;
+  }
+
+  /* Show all tabbed panels inside PDF export */
+  .print-show {
     display: block !important;
   }
 

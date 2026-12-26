@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 
 export default function SaveScenarioBar({ input, defaultName }) {
+  const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(null);
@@ -43,9 +44,10 @@ export default function SaveScenarioBar({ input, defaultName }) {
 
   async function handleCopy() {
     if (!saved) return;
-    const shareUrl = `${window.location.origin}${saved.sharePath}`;
     try {
-      await navigator.clipboard.writeText(shareUrl);
+      await navigator.clipboard.writeText(
+        `${window.location.origin}${saved.sharePath}`
+      );
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -54,52 +56,93 @@ export default function SaveScenarioBar({ input, defaultName }) {
   }
 
   return (
-    <div className="no-print">
-      <form
-        onSubmit={handleSave}
-        className="flex flex-col gap-2 sm:flex-row sm:items-center"
+    <div className="no-print relative">
+      <button
+        type="button"
+        onClick={() => {
+          setOpen((v) => !v);
+          setError("");
+        }}
+        className="cw-btn-primary gap-1.5"
       >
-        <input
-          id="scenario-name"
-          type="text"
-          maxLength={80}
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          placeholder={`Name this scenario (default: ${defaultName})`}
-          className="cw-input flex-1"
-        />
-        <button type="submit" disabled={saving} className="cw-btn-primary whitespace-nowrap">
-          {saving ? "Saving..." : "Save scenario"}
-        </button>
-      </form>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 20 20"
+          fill="currentColor"
+          className="h-3.5 w-3.5"
+          aria-hidden="true"
+        >
+          <path d="M10.75 4.75a.75.75 0 00-1.5 0v4.5h-4.5a.75.75 0 000 1.5h4.5v4.5a.75.75 0 001.5 0v-4.5h4.5a.75.75 0 000-1.5h-4.5v-4.5z" />
+        </svg>
+        Save scenario
+      </button>
 
-      {error && (
-        <p className="mt-2 text-xs text-rose-600 dark:text-rose-400">{error}</p>
-      )}
-
-      {saved && (
-        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-teal-200 bg-teal-50/70 px-3.5 py-2 text-xs text-teal-900 dark:border-teal-500/30 dark:bg-teal-500/10 dark:text-teal-200">
-          <span>
-            Saved <strong>{saved.name}</strong>{" "}
-            <span className="font-mono text-teal-700 dark:text-teal-400">
-              {saved.id}
+      {open && (
+        <div className="absolute right-0 top-full z-40 mt-2 w-80 rounded-xl border border-zinc-200 bg-white p-4 shadow-xl dark:border-zinc-800 dark:bg-[#121316] dark:shadow-black/50">
+          <div className="mb-2.5 flex items-center justify-between">
+            <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+              Save shareable snapshot
             </span>
-          </span>
-          <div className="flex items-center gap-3 font-medium">
             <button
               type="button"
-              onClick={handleCopy}
-              className="hover:underline"
+              onClick={() => setOpen(false)}
+              className="text-xs text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200"
+              aria-label="Close"
             >
-              {copied ? "Copied" : "Copy link"}
+              ✕
             </button>
-            <Link href={saved.sharePath} className="hover:underline">
-              Open
-            </Link>
-            <Link href={`/compare?a=${saved.id}`} className="hover:underline">
-              Compare
-            </Link>
           </div>
+
+          <form onSubmit={handleSave} className="space-y-2.5">
+            <input
+              type="text"
+              maxLength={80}
+              autoFocus
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder={defaultName}
+              className="cw-input text-xs"
+            />
+            <button
+              type="submit"
+              disabled={saving}
+              className="cw-btn-primary w-full"
+            >
+              {saving ? "Saving to Postgres..." : "Save & get link"}
+            </button>
+          </form>
+
+          {error && (
+            <p className="mt-2 text-xs text-rose-600 dark:text-rose-400">
+              {error}
+            </p>
+          )}
+
+          {saved && (
+            <div className="mt-3 rounded-lg bg-teal-50 p-2.5 text-xs text-teal-900 dark:bg-teal-500/10 dark:text-teal-200">
+              <div className="font-medium">
+                Saved <span className="font-mono">{saved.id}</span>
+              </div>
+              <div className="mt-2 flex items-center gap-3 font-medium">
+                <button
+                  type="button"
+                  onClick={handleCopy}
+                  className="hover:underline"
+                >
+                  {copied ? "Copied!" : "Copy link"}
+                </button>
+                <Link href={saved.sharePath} className="hover:underline">
+                  Open page
+                </Link>
+                <Link
+                  href={`/compare?a=${saved.id}`}
+                  className="hover:underline"
+                >
+                  Compare
+                </Link>
+              </div>
+            </div>
+          )}
         </div>
       )}
     </div>

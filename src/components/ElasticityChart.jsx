@@ -25,7 +25,7 @@ export default function ElasticityChart({
   const maxY = Math.max(2, peakInstances + 1);
 
   const width = 760;
-  const height = 240;
+  const height = 220;
   const padLeft = 36;
   const padRight = 16;
   const padTop = 16;
@@ -103,7 +103,7 @@ export default function ElasticityChart({
           <div className="text-xs text-zinc-500 dark:text-zinc-400">
             Over-provisioning waste
           </div>
-          <div className="print-kpi-value mt-0.5 font-mono text-xl font-semibold tabular-nums text-zinc-900 dark:text-white">
+          <div className="print-kpi-value mt-0.5 text-xl font-semibold tabular-nums text-zinc-900 dark:text-white">
             {elasticity.overProvisioningWastePercent}%
           </div>
           <div className="text-[11px] text-zinc-400 dark:text-zinc-500">
@@ -115,7 +115,7 @@ export default function ElasticityChart({
           <div className="text-xs text-zinc-500 dark:text-zinc-400">
             Saved by scaling
           </div>
-          <div className="print-kpi-value mt-0.5 font-mono text-xl font-semibold tabular-nums text-teal-700 dark:text-teal-400">
+          <div className="print-kpi-value mt-0.5 text-xl font-semibold tabular-nums text-teal-700 dark:text-teal-400">
             {formatInr(elasticity.moneySavedPerMonth)}
           </div>
           <div className="text-[11px] text-zinc-400 dark:text-zinc-500">
@@ -128,7 +128,7 @@ export default function ElasticityChart({
             SLA breach hours
           </div>
           <div
-            className={`print-kpi-value mt-0.5 font-mono text-xl font-semibold tabular-nums ${
+            className={`print-kpi-value mt-0.5 text-xl font-semibold tabular-nums ${
               elasticity.slaBreachCount > 0
                 ? "text-rose-600 dark:text-rose-400"
                 : "text-teal-700 dark:text-teal-400"
@@ -146,7 +146,7 @@ export default function ElasticityChart({
           <div className="text-xs text-zinc-500 dark:text-zinc-400">
             Fixed peak vs average
           </div>
-          <div className="print-kpi-value mt-0.5 font-mono text-xl font-semibold tabular-nums text-zinc-900 dark:text-white">
+          <div className="print-kpi-value mt-0.5 text-xl font-semibold tabular-nums text-zinc-900 dark:text-white">
             {peakInstances}
             <span className="text-xs font-normal text-zinc-400">
               {" "}

@@ -3,12 +3,15 @@
 import { useMemo, useState } from "react";
 import { APP_INFO } from "@/config/cloudConfig";
 import { runEstimate } from "@/lib/estimate";
-import { DEFAULT_PRESET } from "@/lib/trafficPresets";
+import { DEFAULT_PRESET, TRAFFIC_PRESETS } from "@/lib/trafficPresets";
 import WorkloadForm from "@/components/WorkloadForm";
 import CostResults from "@/components/CostResults";
+import ElasticityChart from "@/components/ElasticityChart";
+import SaveScenarioBar from "@/components/SaveScenarioBar";
 
 export default function AdvisorWorkspace() {
   const [activePresetId, setActivePresetId] = useState(DEFAULT_PRESET.id);
+  const [simulatorChoice, setSimulatorChoice] = useState("auto");
   const [input, setInput] = useState({
     users: DEFAULT_PRESET.defaultUsers,
     storageGb: DEFAULT_PRESET.defaultStorageGb,
@@ -18,7 +21,23 @@ export default function AdvisorWorkspace() {
     trafficCurve: [...DEFAULT_PRESET.curve],
   });
 
-  const estimate = useMemo(() => runEstimate(input), [input]);
+  const payload = useMemo(() => {
+    const next = { ...input };
+    if (simulatorChoice === "paas") {
+      next.simulatorModel = "paas";
+    } else if (simulatorChoice !== "auto") {
+      next.simulatorVmSize = simulatorChoice;
+    }
+    return next;
+  }, [input, simulatorChoice]);
+
+  const estimate = useMemo(() => runEstimate(payload), [payload]);
+
+  const defaultScenarioName = useMemo(() => {
+    const preset = TRAFFIC_PRESETS.find((p) => p.id === activePresetId);
+    const label = preset ? preset.name : "Custom Workload";
+    return `${label} (${input.users} users)`;
+  }, [activePresetId, input.users]);
 
   function handleFieldChange(field, value) {
     setInput((prev) => ({ ...prev, [field]: value }));
@@ -56,6 +75,10 @@ export default function AdvisorWorkspace() {
         </p>
       </div>
 
+      <div className="mb-6">
+        <SaveScenarioBar input={payload} defaultName={defaultScenarioName} />
+      </div>
+
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <WorkloadForm
@@ -69,6 +92,14 @@ export default function AdvisorWorkspace() {
         <div className="lg:col-span-7">
           <CostResults estimate={estimate} />
         </div>
+      </div>
+
+      <div className="mt-6">
+        <ElasticityChart
+          elasticity={estimate.elasticity}
+          simulatorChoice={simulatorChoice}
+          onSimulatorChoiceChange={setSimulatorChoice}
+        />
       </div>
     </main>
   );

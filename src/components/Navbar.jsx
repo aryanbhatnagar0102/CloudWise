@@ -6,6 +6,7 @@ import { APP_INFO } from "@/config/cloudConfig";
 
 const NAV_ITEMS = [
   { href: "/", label: "Advisor" },
+  { href: "/compare", label: "Compare" },
   { href: "/how-we-decide", label: "How we decide" },
 ];
 

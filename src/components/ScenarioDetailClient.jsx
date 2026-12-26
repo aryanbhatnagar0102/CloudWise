@@ -2,19 +2,23 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { APP_INFO } from "@/config/cloudConfig";
 import { runEstimate } from "@/lib/estimate";
 import CostResults from "@/components/CostResults";
 import ElasticityChart from "@/components/ElasticityChart";
+import BreakEvenChart from "@/components/BreakEvenChart";
+import MixedPlanCalculator from "@/components/MixedPlanCalculator";
+import ExportPdfButton from "@/components/ExportPdfButton";
 
 export default function ScenarioDetailClient({ scenario }) {
-  const initialChoice = scenario.input?.simulatorModel === "paas"
-    ? "paas"
-    : scenario.input?.simulatorVmSize || "auto";
+  const initialChoice =
+    scenario.input?.simulatorModel === "paas"
+      ? "paas"
+      : scenario.input?.simulatorVmSize || "auto";
 
   const [simulatorChoice, setSimulatorChoice] = useState(initialChoice);
   const [copied, setCopied] = useState(false);
 
-  // Recompute elasticity cleanly when switching models inside the shared view
   const displayEstimate = useMemo(() => {
     if (simulatorChoice === initialChoice && scenario.result) {
       return scenario.result;
@@ -42,6 +46,26 @@ export default function ScenarioDetailClient({ scenario }) {
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      {/* Print-only header */}
+      <div className="print-only mb-4 border-b border-slate-300 pb-3">
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-2xl font-bold text-slate-900">
+              {APP_INFO.name} — {scenario.name}
+            </h1>
+            <p className="text-xs text-slate-600">
+              Saved Scenario ID: {scenario.id}
+            </p>
+          </div>
+          <div className="text-right text-xs text-slate-600">
+            <div>
+              <strong>{APP_INFO.author}</strong> · {APP_INFO.rollNo}
+            </div>
+            <div>Problem {APP_INFO.problem}</div>
+          </div>
+        </div>
+      </div>
+
       <div className="mb-6 flex flex-wrap items-start justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
         <div>
           <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
@@ -81,7 +105,8 @@ export default function ScenarioDetailClient({ scenario }) {
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="no-print flex flex-wrap gap-2">
+          <ExportPdfButton />
           <button
             type="button"
             onClick={handleCopyUrl}
@@ -98,14 +123,21 @@ export default function ScenarioDetailClient({ scenario }) {
         </div>
       </div>
 
-      <CostResults estimate={displayEstimate} />
+      <div className="print-avoid-break">
+        <CostResults estimate={displayEstimate} />
+      </div>
 
-      <div className="mt-6">
+      <div className="print-avoid-break mt-6">
         <ElasticityChart
           elasticity={displayEstimate.elasticity}
           simulatorChoice={simulatorChoice}
           onSimulatorChoiceChange={setSimulatorChoice}
         />
+      </div>
+
+      <div className="mt-6 space-y-6">
+        <BreakEvenChart costs={displayEstimate.costs} />
+        <MixedPlanCalculator input={scenario.input} />
       </div>
     </main>
   );

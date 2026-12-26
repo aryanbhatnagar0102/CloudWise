@@ -3,80 +3,68 @@
 @tailwind utilities;
 
 :root {
-  --dot-color: rgba(28, 25, 23, 0.12);
-  --chart-grid: rgba(28, 25, 23, 0.11);
-  --chart-axis: #57534e;
-  --chart-line-active: #1c1917;
+  --chart-grid: #e4e4e7;
+  --chart-axis: #71717a;
+  --chart-line-active: #18181b;
   --chart-breach-dot-stroke: #ffffff;
-  --chart-waste-fill: rgba(217, 119, 6, 0.16);
-  --chart-waste-stroke: rgba(180, 83, 9, 0.45);
-  --chart-hover: rgba(234, 88, 12, 0.12);
-  --chart-breach-bg: rgba(220, 38, 38, 0.11);
-  --chart-breach-bg-hover: rgba(220, 38, 38, 0.22);
-  --chart-hover-neutral: rgba(28, 25, 23, 0.06);
-  --chart-onprem-line: #b45309;
-  --chart-cloud-line: #0f766e;
-  --chart-breakeven: #ea580c;
-  --chart-bar-ok: #0f766e;
-  --chart-bar-breach: #dc2626;
+  --chart-waste-fill: rgba(161, 161, 170, 0.14);
+  --chart-waste-stroke: rgba(113, 113, 122, 0.35);
+  --chart-hover: rgba(13, 148, 136, 0.08);
+  --chart-breach-bg: rgba(225, 29, 72, 0.08);
+  --chart-breach-bg-hover: rgba(225, 29, 72, 0.16);
+  --chart-hover-neutral: rgba(24, 24, 27, 0.04);
+  --chart-onprem-line: #71717a;
+  --chart-cloud-line: #0d9488;
+  --chart-breakeven: #0f766e;
+  --chart-bar-ok: #0d9488;
+  --chart-bar-breach: #e11d48;
+  --chart-peak-line: #d97706;
 }
 
 .dark {
-  --dot-color: rgba(245, 242, 234, 0.1);
-  --chart-grid: rgba(245, 242, 234, 0.1);
-  --chart-axis: #a8a29e;
-  --chart-line-active: #faf8f4;
-  --chart-breach-dot-stroke: #1c1b18;
-  --chart-waste-fill: rgba(251, 191, 36, 0.18);
-  --chart-waste-stroke: rgba(251, 191, 36, 0.5);
-  --chart-hover: rgba(251, 146, 60, 0.15);
-  --chart-breach-bg: rgba(248, 113, 113, 0.16);
-  --chart-breach-bg-hover: rgba(248, 113, 113, 0.28);
-  --chart-hover-neutral: rgba(250, 248, 244, 0.08);
-  --chart-onprem-line: #fbbf24;
+  --chart-grid: rgba(255, 255, 255, 0.08);
+  --chart-axis: #a1a1aa;
+  --chart-line-active: #f4f4f5;
+  --chart-breach-dot-stroke: #111113;
+  --chart-waste-fill: rgba(161, 161, 170, 0.12);
+  --chart-waste-stroke: rgba(161, 161, 170, 0.3);
+  --chart-hover: rgba(45, 212, 191, 0.1);
+  --chart-breach-bg: rgba(251, 113, 133, 0.12);
+  --chart-breach-bg-hover: rgba(251, 113, 133, 0.22);
+  --chart-hover-neutral: rgba(255, 255, 255, 0.05);
+  --chart-onprem-line: #a1a1aa;
   --chart-cloud-line: #2dd4bf;
-  --chart-breakeven: #fb923c;
+  --chart-breakeven: #2dd4bf;
   --chart-bar-ok: #14b8a6;
-  --chart-bar-breach: #f87171;
+  --chart-bar-breach: #fb7185;
+  --chart-peak-line: #fbbf24;
 }
 
 @layer base {
   body {
-    background-color: #f7f4ee;
-    background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
-    background-size: 22px 22px;
-    color: #1c1917;
-    font-feature-settings: "ss01" on, "cv01" on;
-    transition: background-color 0.18s ease, color 0.18s ease;
-  }
-
-  .dark body {
-    background-color: #121110;
-    color: #f5f2ea;
+    @apply bg-[#fafafa] text-zinc-900 antialiased transition-colors duration-150 dark:bg-[#09090b] dark:text-zinc-100;
   }
 
   ::selection {
-    background-color: #fdba74;
-    color: #1c1917;
+    @apply bg-teal-200 text-teal-950 dark:bg-teal-500/30 dark:text-teal-100;
   }
 }
 
-/* Tactile student-lab card & button helpers */
 @layer components {
-  .lab-card {
-    @apply rounded-xl border-2 border-stone-900 bg-white shadow-ink dark:border-stone-700 dark:bg-[#1c1b18] dark:shadow-ink-dark;
+  .cw-surface {
+    @apply rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-[#111113];
   }
 
-  .lab-tag {
-    @apply inline-block font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-orange-700 dark:text-orange-400;
+  .cw-input {
+    @apply w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 placeholder-zinc-400 transition-colors focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/15 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 dark:placeholder-zinc-500 dark:focus:border-teal-400 dark:focus:ring-teal-400/20;
   }
 
-  .lab-btn-primary {
-    @apply rounded-lg border-2 border-stone-900 bg-orange-500 px-4 py-2 font-mono text-xs font-bold uppercase tracking-wide text-white shadow-ink-sm transition-all hover:bg-orange-600 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none dark:border-orange-300/60 dark:bg-orange-500 dark:text-stone-950 dark:hover:bg-orange-400;
+  .cw-btn-primary {
+    @apply inline-flex items-center justify-center rounded-lg bg-teal-700 px-3.5 py-2 text-sm font-medium text-white transition-colors hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-teal-400 dark:text-zinc-950 dark:hover:bg-teal-300;
   }
 
-  .lab-btn-secondary {
-    @apply rounded-lg border-2 border-stone-900 bg-[#fffdf8] px-3.5 py-2 font-mono text-xs font-semibold uppercase tracking-wide text-stone-900 shadow-ink-sm transition-all hover:bg-stone-100 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none dark:border-stone-600 dark:bg-stone-900 dark:text-stone-100 dark:shadow-ink-dark-sm dark:hover:bg-stone-800;
+  .cw-btn-ghost {
+    @apply inline-flex items-center justify-center rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50 hover:text-zinc-950 dark:border-zinc-800 dark:bg-[#111113] dark:text-zinc-300 dark:hover:bg-zinc-900 dark:hover:text-white;
   }
 }
 
@@ -89,7 +77,7 @@
    ========================================================================== */
 @page {
   size: A4 portrait;
-  margin: 8mm 10mm;
+  margin: 9mm 10mm;
 }
 
 @media print {
@@ -98,40 +86,38 @@
   html.dark,
   body,
   .dark body {
-    --chart-grid: #d6d3d1 !important;
-    --chart-axis: #44403c !important;
-    --chart-line-active: #1c1917 !important;
+    --chart-grid: #e4e4e7 !important;
+    --chart-axis: #52525b !important;
+    --chart-line-active: #18181b !important;
     --chart-breach-dot-stroke: #ffffff !important;
-    --chart-waste-fill: rgba(217, 119, 6, 0.14) !important;
-    --chart-waste-stroke: rgba(180, 83, 9, 0.45) !important;
-    --chart-breach-bg: rgba(220, 38, 38, 0.1) !important;
-    --chart-onprem-line: #b45309 !important;
-    --chart-cloud-line: #0f766e !important;
-    --chart-breakeven: #ea580c !important;
-    --chart-bar-ok: #0f766e !important;
-    --chart-bar-breach: #dc2626 !important;
+    --chart-waste-fill: rgba(161, 161, 170, 0.14) !important;
+    --chart-waste-stroke: rgba(113, 113, 122, 0.35) !important;
+    --chart-breach-bg: rgba(225, 29, 72, 0.08) !important;
+    --chart-onprem-line: #71717a !important;
+    --chart-cloud-line: #0d9488 !important;
+    --chart-breakeven: #0f766e !important;
+    --chart-bar-ok: #0d9488 !important;
+    --chart-bar-breach: #e11d48 !important;
+    --chart-peak-line: #d97706 !important;
     background: #ffffff !important;
-    background-image: none !important;
-    color: #1c1917 !important;
+    color: #18181b !important;
     color-scheme: light !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
 
-  .lab-card,
-  .dark .lab-card,
+  .cw-surface,
+  .dark .cw-surface,
   .dark section,
   .dark .print-card {
     background-color: #ffffff !important;
-    border-width: 1.5px !important;
-    border-color: #1c1917 !important;
-    color: #1c1917 !important;
+    border-color: #d4d4d8 !important;
+    color: #18181b !important;
     box-shadow: none !important;
   }
 
-  .dark .print-card *,
   .dark main * {
-    border-color: #d6d3d1 !important;
+    border-color: #e4e4e7 !important;
     box-shadow: none !important;
   }
 
@@ -141,23 +127,18 @@
   .dark main strong,
   .dark main td,
   .dark main dd {
-    color: #1c1917 !important;
+    color: #18181b !important;
   }
 
   .dark main p,
   .dark main th,
   .dark main dt,
   .dark main li {
-    color: #44403c !important;
+    color: #52525b !important;
   }
 
   .dark .print-soft-bg {
-    background-color: #faf8f4 !important;
-  }
-
-  .dark .print-badge-accent {
-    background-color: #ea580c !important;
-    color: #ffffff !important;
+    background-color: #fafafa !important;
   }
 
   .dark .print-badge-teal {
@@ -165,12 +146,8 @@
     color: #115e59 !important;
   }
 
-  .dark .print-badge-red {
-    background-color: #dc2626 !important;
-    color: #ffffff !important;
-  }
-
   header,
+  footer,
   .no-print {
     display: none !important;
   }
@@ -203,7 +180,6 @@
     padding: 10px 14px !important;
     margin-bottom: 10px !important;
     border-radius: 8px !important;
-    box-shadow: none !important;
   }
 
   .print-gap-tight {

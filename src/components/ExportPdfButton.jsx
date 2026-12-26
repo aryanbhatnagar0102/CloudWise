@@ -1,22 +1,18 @@
 "use client";
 
 export default function ExportPdfButton({ label = "Export PDF" }) {
-  function handlePrint() {
-    window.print();
-  }
-
   return (
     <button
       type="button"
-      onClick={handlePrint}
-      title="Opens print dialog — choose 'Save as PDF' for a crisp 2-page A4 report"
-      className="no-print lab-btn-secondary inline-flex items-center gap-2"
+      onClick={() => window.print()}
+      title="Save as PDF (2-page A4 report)"
+      className="no-print cw-btn-ghost gap-1.5"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 20 20"
         fill="currentColor"
-        className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400"
+        className="h-3.5 w-3.5 text-zinc-400 dark:text-zinc-500"
         aria-hidden="true"
       >
         <path

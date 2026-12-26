@@ -13,155 +13,151 @@ export default function CostResults({ estimate }) {
 
   return (
     <div className="print-space-y-tight space-y-5">
-      {/* Recommendation Verdict Card — styled like a pinned architecture stamp */}
-      <section className="print-avoid-break print-card print-section lab-card relative overflow-hidden bg-[#fffdf7] p-5 dark:bg-[#201e19] sm:p-6">
-        <div className="absolute right-0 top-0 h-2 w-full bg-orange-500 dark:bg-orange-400" />
-        <div className="flex flex-wrap items-start justify-between gap-3 pt-1">
+      {/* Clean typographic verdict — zero gradients, zero loud banners */}
+      <section className="print-avoid-break print-card print-section cw-surface p-5 sm:p-6">
+        <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <span className="lab-tag">02 / Architecture Verdict</span>
-            <div className="mt-2 flex flex-wrap items-center gap-2">
-              <span className="print-badge-accent rounded-md border-2 border-stone-900 bg-orange-500 px-3 py-1 font-mono text-sm font-bold uppercase text-white shadow-ink-sm dark:border-orange-300 dark:text-stone-950">
-                {recommendation.serviceModel}
+            <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+              Recommended architecture
+            </div>
+            <h2 className="mt-1 text-2xl font-semibold tracking-tight text-zinc-950 dark:text-white">
+              {recommendation.serviceModel}
+              <span className="font-normal text-zinc-400 dark:text-zinc-500">
+                {" "}
+                ·{" "}
               </span>
-              <span className="print-soft-bg rounded-md border-2 border-stone-900 bg-stone-100 px-3 py-1 font-mono text-sm font-bold text-stone-900 dark:border-stone-600 dark:bg-stone-800 dark:text-stone-100">
+              <span className="font-medium text-teal-700 dark:text-teal-400">
                 {recommendation.deploymentModel}
               </span>
-            </div>
+            </h2>
           </div>
 
           <Link
             href="/how-we-decide"
-            className="print-soft-bg rounded-md border border-dashed border-stone-500 px-2.5 py-1 font-mono text-[11px] font-semibold text-stone-700 hover:bg-stone-100 dark:border-stone-600 dark:text-stone-300 dark:hover:bg-stone-800"
+            className="rounded-md border border-zinc-200 px-2.5 py-1 font-mono text-[11px] text-zinc-500 transition-colors hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-800 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-100"
           >
-            {recommendation.ruleId} →
+            {recommendation.ruleId}
           </Link>
         </div>
 
-        {/* Mono traffic readout strip */}
-        <div className="print-gap-tight mt-4 grid grid-cols-2 gap-2 border-y-2 border-dashed border-stone-300 py-3 dark:border-stone-700 sm:grid-cols-4">
+        {/* Hairline metric row */}
+        <div className="print-gap-tight mt-5 grid grid-cols-2 gap-4 border-y border-zinc-100 py-3.5 dark:border-zinc-800/80 sm:grid-cols-4">
           <div className="print-kpi">
-            <div className="font-mono text-[10px] uppercase text-stone-500 dark:text-stone-400">
-              Peak RPS
+            <div className="text-xs text-zinc-500 dark:text-zinc-400">
+              Peak load
             </div>
-            <div className="font-mono text-base font-bold tabular-nums text-stone-900 dark:text-stone-50">
-              {costs.traffic.peakRps}
+            <div className="mt-0.5 font-mono text-sm font-semibold tabular-nums text-zinc-900 dark:text-zinc-100">
+              {costs.traffic.peakRps} req/s
             </div>
           </div>
           <div className="print-kpi">
-            <div className="font-mono text-[10px] uppercase text-stone-500 dark:text-stone-400">
-              Avg RPS
+            <div className="text-xs text-zinc-500 dark:text-zinc-400">
+              Average load
             </div>
-            <div className="font-mono text-base font-bold tabular-nums text-stone-900 dark:text-stone-50">
-              {costs.traffic.avgRps}
+            <div className="mt-0.5 font-mono text-sm font-semibold tabular-nums text-zinc-900 dark:text-zinc-100">
+              {costs.traffic.avgRps} req/s
             </div>
           </div>
           <div className="print-kpi">
-            <div className="font-mono text-[10px] uppercase text-stone-500 dark:text-stone-400">
-              Spike Ratio
+            <div className="text-xs text-zinc-500 dark:text-zinc-400">
+              Peak / avg
             </div>
-            <div className="font-mono text-base font-bold tabular-nums text-orange-700 dark:text-orange-400">
+            <div className="mt-0.5 font-mono text-sm font-semibold tabular-nums text-zinc-900 dark:text-zinc-100">
               {costs.traffic.peakToAvgRatio}×
             </div>
           </div>
           <div className="print-kpi">
-            <div className="font-mono text-[10px] uppercase text-stone-500 dark:text-stone-400">
-              Shape
+            <div className="text-xs text-zinc-500 dark:text-zinc-400">
+              Traffic pattern
             </div>
-            <div className="font-mono text-sm font-bold capitalize text-stone-900 dark:text-stone-50">
+            <div className="mt-0.5 text-sm font-medium capitalize text-zinc-900 dark:text-zinc-100">
               {costs.traffic.shape.replace("-", " ")}
             </div>
           </div>
         </div>
 
-        <ul className="print-gap-tight print-text-xs mt-3.5 space-y-1.5 text-sm text-stone-700 dark:text-stone-300">
+        <ul className="print-gap-tight print-text-xs mt-4 space-y-1.5 text-[13px] leading-relaxed text-zinc-600 dark:text-zinc-400">
           {recommendation.reasons.map((reason, idx) => (
-            <li key={idx} className="flex items-start gap-2">
-              <span className="mt-1 font-mono text-xs font-bold text-orange-600 dark:text-orange-400">
-                →
-              </span>
+            <li key={idx} className="flex items-start gap-2.5">
+              <span className="mt-2 h-1 w-1 flex-shrink-0 rounded-full bg-teal-600 dark:bg-teal-400" />
               <span>{reason}</span>
             </li>
           ))}
         </ul>
       </section>
 
-      {/* Monthly Cost Ledger Table */}
-      <section className="print-avoid-break print-card print-section lab-card p-5 sm:p-6">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b-2 border-dashed border-stone-300 pb-3 dark:border-stone-700">
+      {/* Open ledger monthly cost table */}
+      <section className="print-avoid-break print-card print-section cw-surface p-5 sm:p-6">
+        <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
           <div>
-            <span className="lab-tag">Monthly Cost Ledger</span>
-            <h2 className="text-lg font-bold text-stone-900 dark:text-stone-50">
-              30-day / 720-hour bill in INR
+            <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+              Monthly cost comparison
             </h2>
+            <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+              30-day / 720-hour billing month in INR
+            </p>
           </div>
-          <div className="print-badge-teal rounded-md border-2 border-teal-800 bg-teal-50 px-2.5 py-1 font-mono text-xs font-bold text-teal-900 dark:border-teal-400/60 dark:bg-teal-500/15 dark:text-teal-300">
-            BEST: {formatInr(costs.cheapestOverall.total)}/mo
-          </div>
+          <span className="font-mono text-xs text-teal-700 dark:text-teal-400">
+            Lowest: {formatInr(costs.cheapestOverall.total)}/mo
+          </span>
         </div>
 
         <div className="print-hide-scroll overflow-x-auto">
-          <table className="print-table w-full min-w-[540px] border-collapse text-left text-sm">
+          <table className="print-table w-full min-w-[520px] border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b-2 border-stone-900 font-mono text-[10px] font-bold uppercase tracking-wider text-stone-600 dark:border-stone-600 dark:text-stone-400">
-                <th className="py-2 pr-3">Model</th>
-                <th className="px-3 py-2 text-right">Compute</th>
-                <th className="px-3 py-2 text-right">Storage</th>
-                <th className="px-3 py-2 text-right">Egress</th>
-                <th className="py-2 pl-3 text-right">Total/mo</th>
+              <tr className="border-b border-zinc-200 text-xs font-medium text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
+                <th className="py-2 pr-3 font-medium">Model</th>
+                <th className="px-3 py-2 text-right font-medium">Compute</th>
+                <th className="px-3 py-2 text-right font-medium">Storage</th>
+                <th className="px-3 py-2 text-right font-medium">Transfer</th>
+                <th className="py-2 pl-3 text-right font-medium">Total</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-200 dark:divide-stone-800">
+            <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800/70">
               {costs.models.map((model) => {
                 const isCheapest = model.id === cheapestId;
                 const widthPct = Math.max(
-                  3,
+                  2,
                   Math.round((model.total / maxTotal) * 100)
                 );
 
                 return (
-                  <tr
-                    key={model.id}
-                    className={
-                      isCheapest
-                        ? "bg-teal-50/70 dark:bg-teal-500/10"
-                        : "hover:bg-stone-50 dark:hover:bg-stone-800/40"
-                    }
-                  >
-                    <td className="py-2.5 pr-3 align-top">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-bold text-stone-900 dark:text-stone-50">
+                  <tr key={model.id}>
+                    <td className="py-3 pr-3 align-top">
+                      <div className="flex items-center gap-2">
+                        <span className="font-medium text-zinc-900 dark:text-zinc-100">
                           {model.label}
                         </span>
                         {isCheapest && (
-                          <span className="print-badge-teal rounded border border-teal-800 bg-teal-600 px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase text-white dark:bg-teal-400 dark:text-stone-950">
+                          <span className="print-badge-teal rounded bg-teal-50 px-1.5 py-0.5 text-[10px] font-medium text-teal-700 dark:bg-teal-500/15 dark:text-teal-300">
                             Lowest
                           </span>
                         )}
                       </div>
-                      <div className="mt-0.5 text-[11px] text-stone-500 dark:text-stone-400">
+                      <div className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
                         {model.notes}
                       </div>
-                      <div className="mt-1.5 h-2 w-full max-w-xs overflow-hidden rounded-sm border border-stone-900/15 bg-stone-100 dark:border-stone-700 dark:bg-stone-950">
+                      <div className="mt-2 h-1 w-full max-w-[260px] overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
                         <div
-                          className={`h-full transition-all ${
+                          className={`h-full rounded-full transition-all ${
                             isCheapest
                               ? "bg-teal-600 dark:bg-teal-400"
-                              : "bg-stone-800 dark:bg-orange-400/90"
+                              : "bg-zinc-400 dark:bg-zinc-600"
                           }`}
                           style={{ width: `${widthPct}%` }}
                         />
                       </div>
                     </td>
-                    <td className="px-3 py-2.5 text-right align-top font-mono tabular-nums text-stone-700 dark:text-stone-300">
+                    <td className="px-3 py-3 text-right align-top font-mono text-[13px] tabular-nums text-zinc-600 dark:text-zinc-400">
                       {formatInr(model.compute)}
                     </td>
-                    <td className="px-3 py-2.5 text-right align-top font-mono tabular-nums text-stone-700 dark:text-stone-300">
+                    <td className="px-3 py-3 text-right align-top font-mono text-[13px] tabular-nums text-zinc-600 dark:text-zinc-400">
                       {formatInr(model.storage)}
                     </td>
-                    <td className="px-3 py-2.5 text-right align-top font-mono tabular-nums text-stone-700 dark:text-stone-300">
+                    <td className="px-3 py-3 text-right align-top font-mono text-[13px] tabular-nums text-zinc-600 dark:text-zinc-400">
                       {formatInr(model.transfer)}
                     </td>
-                    <td className="py-2.5 pl-3 text-right align-top font-mono font-bold tabular-nums text-stone-900 dark:text-stone-50">
+                    <td className="py-3 pl-3 text-right align-top font-mono text-[13px] font-semibold tabular-nums text-zinc-950 dark:text-white">
                       {formatInr(model.total)}
                     </td>
                   </tr>
@@ -172,12 +168,12 @@ export default function CostResults({ estimate }) {
         </div>
       </section>
 
-      {/* IaaS VM Size Breakdown */}
-      <section className="print-avoid-break print-card print-section lab-card p-4 sm:p-5">
-        <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-stone-700 dark:text-stone-300">
-          IaaS VM Size Matrix (auto-picked cheapest ★)
-        </h3>
-        <div className="print-gap-tight mt-2.5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+      {/* Clean VM Size Breakdown */}
+      <section className="print-avoid-break print-card print-section cw-surface p-5">
+        <div className="mb-3 text-xs font-medium text-zinc-500 dark:text-zinc-400">
+          IaaS VM size comparison
+        </div>
+        <div className="print-gap-tight grid grid-cols-1 gap-4 divide-y divide-zinc-100 dark:divide-zinc-800 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {costs.iaasVariants.onDemand.map((onDemand, idx) => {
             const reserved = costs.iaasVariants.reserved[idx];
             const isBestOd = onDemand.id === costs.onDemandIaas.id;
@@ -186,29 +182,31 @@ export default function CostResults({ estimate }) {
             return (
               <div
                 key={onDemand.id}
-                className="print-soft-bg print-kpi rounded-lg border-2 border-stone-900/15 bg-[#faf8f4] p-3 text-xs dark:border-stone-700 dark:bg-stone-950/70"
+                className="print-kpi pt-3 first:pt-0 sm:pl-4 sm:pt-0 sm:first:pl-0"
               >
-                <div className="font-bold text-stone-900 dark:text-stone-100">
-                  {onDemand.vmLabel}
+                <div className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                  {onDemand.vmLabel.replace("IaaS ", "")}
                 </div>
-                <div className="mt-0.5 font-mono text-[10px] text-stone-500 dark:text-stone-400">
-                  peak {onDemand.peakInstances}× · {onDemand.capacityRps} rps
+                <div className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+                  {onDemand.peakInstances} peak · {onDemand.capacityRps} req/s
                 </div>
-                <div className="mt-2 flex items-center justify-between border-t border-dashed border-stone-300 pt-1.5 dark:border-stone-700">
-                  <span className="text-stone-600 dark:text-stone-300">
-                    On-Demand {isBestOd ? "★" : ""}
-                  </span>
-                  <span className="font-mono font-bold tabular-nums text-stone-900 dark:text-stone-50">
-                    {formatInr(onDemand.total)}
-                  </span>
-                </div>
-                <div className="mt-1 flex items-center justify-between">
-                  <span className="text-stone-600 dark:text-stone-300">
-                    Reserved {isBestRes ? "★" : ""}
-                  </span>
-                  <span className="font-mono font-bold tabular-nums text-stone-900 dark:text-stone-50">
-                    {formatInr(reserved.total)}
-                  </span>
+                <div className="mt-2.5 space-y-1 text-xs">
+                  <div className="flex items-center justify-between">
+                    <span className="text-zinc-500 dark:text-zinc-400">
+                      On-Demand{isBestOd ? " *" : ""}
+                    </span>
+                    <span className="font-mono font-medium tabular-nums text-zinc-900 dark:text-zinc-100">
+                      {formatInr(onDemand.total)}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-zinc-500 dark:text-zinc-400">
+                      Reserved{isBestRes ? " *" : ""}
+                    </span>
+                    <span className="font-mono font-medium tabular-nums text-zinc-900 dark:text-zinc-100">
+                      {formatInr(reserved.total)}
+                    </span>
+                  </div>
                 </div>
               </div>
             );

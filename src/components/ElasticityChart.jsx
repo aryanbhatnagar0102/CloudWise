@@ -25,11 +25,11 @@ export default function ElasticityChart({
   const maxY = Math.max(2, peakInstances + 1);
 
   const width = 760;
-  const height = 248;
-  const padLeft = 42;
-  const padRight = 18;
-  const padTop = 18;
-  const padBottom = 30;
+  const height = 240;
+  const padLeft = 36;
+  const padRight = 16;
+  const padTop = 16;
+  const padBottom = 28;
   const plotW = width - padLeft - padRight;
   const plotH = height - padTop - padBottom;
   const slotW = plotW / 24;
@@ -61,23 +61,22 @@ export default function ElasticityChart({
       : hourly[12];
 
   return (
-    <section className="print-avoid-break print-card print-section lab-card p-5 sm:p-6">
-      {/* Header & Switcher */}
-      <div className="flex flex-wrap items-start justify-between gap-3 border-b-2 border-dashed border-stone-300 pb-3 dark:border-stone-700">
+    <section className="print-avoid-break print-card print-section cw-surface p-5 sm:p-6">
+      <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <span className="lab-tag">04 / 24-Hour Elasticity Lab</span>
-          <h2 className="mt-0.5 text-xl font-bold text-stone-900 dark:text-stone-50">
-            Elastic scaling vs fixed peak
+          <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+            24-hour elasticity simulator
           </h2>
-          <p className="mt-0.5 font-mono text-[11px] text-stone-500 dark:text-stone-400">
-            {elasticity.modelLabel} · {elasticity.capacityRps} rps · ₹
+          <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+            {elasticity.modelLabel} · {elasticity.capacityRps} req/s · ₹
             {elasticity.hourlyRate}/hr ·{" "}
-            {Math.round(elasticity.targetUtilisation * 100)}% util ·{" "}
-            {elasticity.scaleUpDelayHours}h boot lag
+            {Math.round(elasticity.targetUtilisation * 100)}% target utilisation
+            · {elasticity.scaleUpDelayHours}h scale-up delay
           </p>
         </div>
 
-        <div className="no-print flex flex-wrap gap-1 rounded-lg border-2 border-stone-900/20 bg-[#faf8f4] p-1 dark:border-stone-700 dark:bg-stone-950">
+        {/* Clean underline tabs */}
+        <div className="no-print flex items-center gap-3 border-b border-zinc-200 dark:border-zinc-800">
           {SIMULATOR_OPTIONS.map((opt) => {
             const active = simulatorChoice === opt.id;
             return (
@@ -85,10 +84,10 @@ export default function ElasticityChart({
                 key={opt.id}
                 type="button"
                 onClick={() => onSimulatorChoiceChange(opt.id)}
-                className={`rounded px-2.5 py-1 font-mono text-[11px] font-bold uppercase transition-colors ${
+                className={`-mb-px border-b-2 pb-1.5 text-xs font-medium transition-colors ${
                   active
-                    ? "bg-stone-900 text-[#f7f4ee] dark:bg-orange-500 dark:text-stone-950"
-                    : "text-stone-600 hover:bg-stone-200 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-stone-100"
+                    ? "border-teal-600 text-zinc-950 dark:border-teal-400 dark:text-white"
+                    : "border-transparent text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200"
                 }`}
               >
                 {opt.label}
@@ -98,87 +97,70 @@ export default function ElasticityChart({
         </div>
       </div>
 
-      {/* KPI Strip */}
-      <div className="print-gap-tight mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <div className="print-kpi rounded-lg border-2 border-amber-700/40 bg-amber-50 p-3 dark:border-amber-500/40 dark:bg-amber-500/10">
-          <div className="font-mono text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300">
-            Idle Waste
+      {/* Quiet hairline KPI row */}
+      <div className="print-gap-tight mt-5 grid grid-cols-2 gap-4 border-y border-zinc-100 py-3.5 dark:border-zinc-800/80 lg:grid-cols-4">
+        <div className="print-kpi">
+          <div className="text-xs text-zinc-500 dark:text-zinc-400">
+            Over-provisioning waste
           </div>
-          <div className="print-kpi-value mt-1 font-mono text-2xl font-bold tabular-nums text-amber-950 dark:text-amber-200">
+          <div className="print-kpi-value mt-0.5 font-mono text-xl font-semibold tabular-nums text-zinc-900 dark:text-white">
             {elasticity.overProvisioningWastePercent}%
           </div>
-          <div className="mt-0.5 text-[11px] text-amber-800/80 dark:text-amber-400">
-            {elasticity.overProvisionedInstanceHours} inst-hrs/day
+          <div className="text-[11px] text-zinc-400 dark:text-zinc-500">
+            {elasticity.overProvisionedInstanceHours} idle inst-hrs/day
           </div>
         </div>
 
-        <div className="print-kpi rounded-lg border-2 border-teal-800/40 bg-teal-50 p-3 dark:border-teal-500/40 dark:bg-teal-500/10">
-          <div className="font-mono text-[10px] font-bold uppercase text-teal-800 dark:text-teal-300">
-            Saved / Month
+        <div className="print-kpi">
+          <div className="text-xs text-zinc-500 dark:text-zinc-400">
+            Saved by scaling
           </div>
-          <div className="print-kpi-value mt-1 font-mono text-2xl font-bold tabular-nums text-teal-950 dark:text-teal-200">
+          <div className="print-kpi-value mt-0.5 font-mono text-xl font-semibold tabular-nums text-teal-700 dark:text-teal-400">
             {formatInr(elasticity.moneySavedPerMonth)}
           </div>
-          <div className="mt-0.5 text-[11px] text-teal-800/80 dark:text-teal-400">
-            {formatInr(elasticity.moneySavedPerDay)}/day vs peak
+          <div className="text-[11px] text-zinc-400 dark:text-zinc-500">
+            {formatInr(elasticity.moneySavedPerDay)}/day vs fixed peak
           </div>
         </div>
 
-        <div
-          className={`print-kpi rounded-lg border-2 p-3 ${
-            elasticity.slaBreachCount > 0
-              ? "border-red-700/40 bg-red-50 dark:border-red-500/40 dark:bg-red-500/10"
-              : "border-teal-800/40 bg-teal-50 dark:border-teal-500/40 dark:bg-teal-500/10"
-          }`}
-        >
-          <div
-            className={`font-mono text-[10px] font-bold uppercase ${
-              elasticity.slaBreachCount > 0
-                ? "text-red-800 dark:text-red-300"
-                : "text-teal-800 dark:text-teal-300"
-            }`}
-          >
-            SLA Breaches
+        <div className="print-kpi">
+          <div className="text-xs text-zinc-500 dark:text-zinc-400">
+            SLA breach hours
           </div>
           <div
-            className={`print-kpi-value mt-1 font-mono text-2xl font-bold tabular-nums ${
+            className={`print-kpi-value mt-0.5 font-mono text-xl font-semibold tabular-nums ${
               elasticity.slaBreachCount > 0
-                ? "text-red-950 dark:text-red-200"
-                : "text-teal-950 dark:text-teal-200"
+                ? "text-rose-600 dark:text-rose-400"
+                : "text-teal-700 dark:text-teal-400"
             }`}
           >
-            {elasticity.slaBreachCount}{" "}
-            <span className="text-xs font-semibold">/ 24h</span>
+            {elasticity.slaBreachCount}
+            <span className="text-xs font-normal text-zinc-400"> / 24h</span>
           </div>
-          <div
-            className={`mt-0.5 text-[11px] ${
-              elasticity.slaBreachCount > 0
-                ? "text-red-800/80 dark:text-red-400"
-                : "text-teal-800/80 dark:text-teal-400"
-            }`}
-          >
-            from {elasticity.scaleUpDelayHours}h scale lag
+          <div className="text-[11px] text-zinc-400 dark:text-zinc-500">
+            {elasticity.scaleUpDelayHours}h boot delay
           </div>
         </div>
 
-        <div className="print-soft-bg print-kpi rounded-lg border-2 border-stone-900/15 bg-[#faf8f4] p-3 dark:border-stone-700 dark:bg-stone-950/60">
-          <div className="font-mono text-[10px] font-bold uppercase text-stone-600 dark:text-stone-400">
-            Peak vs Avg
+        <div className="print-kpi">
+          <div className="text-xs text-zinc-500 dark:text-zinc-400">
+            Fixed peak vs average
           </div>
-          <div className="print-kpi-value mt-1 font-mono text-2xl font-bold tabular-nums text-stone-900 dark:text-stone-50">
-            {peakInstances}{" "}
-            <span className="text-xs font-medium text-stone-500 dark:text-stone-400">
+          <div className="print-kpi-value mt-0.5 font-mono text-xl font-semibold tabular-nums text-zinc-900 dark:text-white">
+            {peakInstances}
+            <span className="text-xs font-normal text-zinc-400">
+              {" "}
               vs {avgElastic}
             </span>
           </div>
-          <div className="mt-0.5 text-[11px] text-stone-500 dark:text-stone-400">
-            instances / hour
+          <div className="text-[11px] text-zinc-400 dark:text-zinc-500">
+            instances per hour
           </div>
         </div>
       </div>
 
-      {/* SVG Chart */}
-      <div className="print-soft-bg print-chart-wrap print-hide-scroll mt-4 overflow-x-auto rounded-lg border-2 border-stone-900/15 bg-[#faf8f4] p-3 dark:border-stone-700 dark:bg-stone-950">
+      {/* Minimal SVG Chart */}
+      <div className="print-chart-wrap print-hide-scroll mt-5 overflow-x-auto">
         <svg
           viewBox={`0 0 ${width} ${height}`}
           className="print-chart-svg h-auto w-full min-w-[600px] select-none"
@@ -199,7 +181,7 @@ export default function ElasticityChart({
                 x={padLeft - 8}
                 y={yPos(tick) + 4}
                 textAnchor="end"
-                fontSize="11"
+                fontSize="10"
                 fontFamily="monospace"
                 style={{ fill: "var(--chart-axis)" }}
               >
@@ -210,7 +192,7 @@ export default function ElasticityChart({
 
           {hourly.map((entry) => {
             const x = padLeft + entry.hour * slotW;
-            const barPad = 2.5;
+            const barPad = 3;
             const reqY = yPos(entry.requiredInstances);
             const peakY = yPos(entry.fixedPeakInstances);
             const baseY = yPos(0);
@@ -245,12 +227,8 @@ export default function ElasticityChart({
                     y={peakY}
                     width={Math.max(2, slotW - barPad * 2)}
                     height={Math.max(0, reqY - peakY)}
-                    style={{
-                      fill: "var(--chart-waste-fill)",
-                      stroke: "var(--chart-waste-stroke)",
-                    }}
-                    strokeWidth="0.6"
-                    strokeDasharray="3 2"
+                    rx="2"
+                    style={{ fill: "var(--chart-waste-fill)" }}
                   />
                 )}
 
@@ -259,19 +237,19 @@ export default function ElasticityChart({
                   y={reqY}
                   width={Math.max(2, slotW - barPad * 2)}
                   height={Math.max(0, baseY - reqY)}
-                  rx="1"
+                  rx="2"
                   style={{
                     fill: entry.isSlaBreach
                       ? "var(--chart-bar-breach)"
                       : "var(--chart-bar-ok)",
                   }}
-                  fillOpacity={isHovered ? 0.95 : 0.82}
+                  fillOpacity={isHovered ? 1 : 0.85}
                 />
 
                 {entry.hour % 2 === 0 && (
                   <text
                     x={xCenter(entry.hour)}
-                    y={height - 10}
+                    y={height - 8}
                     textAnchor="middle"
                     fontSize="10"
                     fontFamily="monospace"
@@ -289,16 +267,16 @@ export default function ElasticityChart({
             x2={width - padRight}
             y1={yPos(peakInstances)}
             y2={yPos(peakInstances)}
-            style={{ stroke: "var(--chart-onprem-line)" }}
-            strokeWidth="2"
-            strokeDasharray="6 4"
+            style={{ stroke: "var(--chart-peak-line)" }}
+            strokeWidth="1.5"
+            strokeDasharray="5 4"
           />
 
           <path
             d={activeStepPath}
             fill="none"
             style={{ stroke: "var(--chart-line-active)" }}
-            strokeWidth="2.5"
+            strokeWidth="2"
             strokeLinejoin="round"
           />
 
@@ -307,128 +285,108 @@ export default function ElasticityChart({
               key={breach.hour}
               cx={xCenter(breach.hour)}
               cy={yPos(breach.activeInstances)}
-              r="4.5"
-              fill="#dc2626"
-              style={{ stroke: "var(--chart-breach-dot-stroke)" }}
+              r="3.5"
+              style={{
+                fill: "var(--chart-bar-breach)",
+                stroke: "var(--chart-breach-dot-stroke)",
+              }}
               strokeWidth="1.5"
               className="pointer-events-none"
             />
           ))}
-
-          <text
-            x={14}
-            y={padTop + plotH / 2}
-            textAnchor="middle"
-            fontSize="10"
-            fontFamily="monospace"
-            style={{ fill: "var(--chart-axis)" }}
-            transform={`rotate(-90 14 ${padTop + plotH / 2})`}
-          >
-            INSTANCES
-          </text>
         </svg>
 
-        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 px-2 font-mono text-[11px] text-stone-600 dark:text-stone-300">
+        <div className="mt-2.5 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-zinc-500 dark:text-zinc-400">
           <span className="flex items-center gap-1.5">
-            <span className="inline-block h-2.5 w-2.5 bg-teal-700 dark:bg-teal-400" />
+            <span className="inline-block h-2 w-2 rounded-sm bg-teal-600 dark:bg-teal-400" />
             Required
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="inline-block h-0.5 w-4 bg-stone-900 dark:bg-stone-100" />
-            Active (1h lag)
+            <span className="inline-block h-0.5 w-3.5 bg-zinc-900 dark:bg-zinc-100" />
+            Active (1h delay)
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="inline-block h-0.5 w-4 border-t-2 border-dashed border-amber-600 dark:border-amber-400" />
+            <span className="inline-block h-0.5 w-3.5 border-t-2 border-dashed border-amber-500" />
             Fixed peak ({peakInstances})
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="inline-block h-2.5 w-2.5 border border-dashed border-amber-600 bg-amber-200/70 dark:bg-amber-500/25" />
+            <span className="inline-block h-2 w-2 rounded-sm bg-zinc-300/70 dark:bg-zinc-700" />
             Idle waste
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="inline-block h-2.5 w-2.5 rounded-full bg-red-600" />
-            Breach
+            <span className="inline-block h-2 w-2 rounded-full bg-rose-600 dark:bg-rose-400" />
+            SLA breach
           </span>
         </div>
       </div>
 
-      {/* Screen-only hover readout */}
+      {/* Screen-only compact hover readout */}
       {inspected && (
-        <div
-          className={`no-print mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border-2 px-3.5 py-2 font-mono text-xs ${
-            inspected.isSlaBreach
-              ? "border-red-700/40 bg-red-50 text-red-950 dark:border-red-500/40 dark:bg-red-500/10 dark:text-red-200"
-              : "border-stone-900/15 bg-[#faf8f4] text-stone-800 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-300"
-          }`}
-        >
-          <div className="font-bold">
-            [{inspected.hourLabel}]{" "}
+        <div className="no-print mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-zinc-50 px-3.5 py-2 text-xs text-zinc-600 dark:bg-zinc-950 dark:text-zinc-400">
+          <span className="font-mono font-medium text-zinc-900 dark:text-zinc-100">
+            {inspected.hourLabel}
             {inspected.isSlaBreach && (
-              <span className="print-badge-red ml-1 rounded bg-red-600 px-1.5 py-0.5 text-[10px] uppercase text-white">
-                SLA Breach
+              <span className="ml-2 text-rose-600 dark:text-rose-400">
+                SLA breach
               </span>
             )}
-          </div>
-          <div className="flex flex-wrap gap-x-4 gap-y-1 tabular-nums">
-            <span>RPS:{inspected.rps}</span>
-            <span>NEED:{inspected.requiredInstances}</span>
-            <span>ACT:{inspected.activeInstances}</span>
-            <span>PEAK:{inspected.fixedPeakInstances}</span>
-            <span>WASTE:{inspected.wastedByFixedPeak}</span>
+          </span>
+          <div className="flex flex-wrap gap-x-4 gap-y-1 font-mono tabular-nums">
+            <span>{inspected.rps} req/s</span>
+            <span>Need {inspected.requiredInstances}</span>
+            <span>Active {inspected.activeInstances}</span>
+            <span>Waste {inspected.wastedByFixedPeak}</span>
             {inspected.isSlaBreach && (
-              <span className="font-bold text-red-700 dark:text-red-300">
-                DROP:{inspected.unservedRps} rps
+              <span className="text-rose-600 dark:text-rose-400">
+                Unserved {inspected.unservedRps} req/s
               </span>
             )}
           </div>
         </div>
       )}
 
-      {/* SLA Breach Table */}
+      {/* Clean SLA Breach Table */}
       <div className="print-gap-tight mt-4">
         {slaBreachHours.length === 0 ? (
-          <div className="rounded-lg border-2 border-teal-800/30 bg-teal-50 px-4 py-2.5 font-mono text-xs font-semibold text-teal-900 dark:border-teal-500/40 dark:bg-teal-500/10 dark:text-teal-300">
-            ✓ Zero SLA breaches across all 24 hours on {elasticity.modelLabel}.
-          </div>
+          <p className="text-xs text-teal-700 dark:text-teal-400">
+            No SLA breaches detected across all 24 hours.
+          </p>
         ) : (
-          <div className="print-hide-scroll overflow-x-auto rounded-lg border-2 border-red-700/30 dark:border-red-500/40">
-            <div className="border-b border-red-700/20 bg-red-50 px-3 py-1.5 font-mono text-[11px] font-bold uppercase text-red-900 dark:border-red-500/30 dark:bg-red-500/15 dark:text-red-200">
-              SLA Breach Log ({slaBreachHours.length} hrs · 1h scale-up delay)
+          <div className="print-hide-scroll overflow-x-auto">
+            <div className="mb-1.5 text-xs font-medium text-zinc-700 dark:text-zinc-300">
+              SLA breach hours ({slaBreachHours.length})
             </div>
-            <table className="print-table w-full min-w-[460px] border-collapse text-left text-xs">
+            <table className="print-table w-full min-w-[440px] border-collapse text-left text-xs">
               <thead>
-                <tr className="border-b border-red-200 bg-red-50/40 font-mono text-[10px] uppercase text-red-800 dark:border-red-500/20 dark:bg-red-950/30 dark:text-red-300">
-                  <th className="px-3 py-1.5">Hour</th>
-                  <th className="px-3 py-1.5 text-right">Req/s</th>
-                  <th className="px-3 py-1.5 text-right">Need</th>
-                  <th className="px-3 py-1.5 text-right">Active</th>
-                  <th className="px-3 py-1.5 text-right">Gap</th>
-                  <th className="px-3 py-1.5 text-right">Unserved rps</th>
+                <tr className="border-b border-zinc-200 text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
+                  <th className="py-1.5 pr-3 font-medium">Hour</th>
+                  <th className="px-3 py-1.5 text-right font-medium">Traffic</th>
+                  <th className="px-3 py-1.5 text-right font-medium">Needed</th>
+                  <th className="px-3 py-1.5 text-right font-medium">Active</th>
+                  <th className="px-3 py-1.5 text-right font-medium">Shortage</th>
+                  <th className="py-1.5 pl-3 text-right font-medium">Unserved</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-red-100 bg-white dark:divide-red-500/15 dark:bg-stone-900/60">
+              <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800/70">
                 {slaBreachHours.map((b) => (
-                  <tr
-                    key={b.hour}
-                    className="hover:bg-red-50/40 dark:hover:bg-red-500/10"
-                  >
-                    <td className="px-3 py-1.5 font-mono font-bold text-red-900 dark:text-red-300">
+                  <tr key={b.hour}>
+                    <td className="py-1.5 pr-3 font-mono font-medium text-rose-600 dark:text-rose-400">
                       {b.hourLabel}
                     </td>
-                    <td className="px-3 py-1.5 text-right font-mono tabular-nums text-stone-700 dark:text-stone-300">
+                    <td className="px-3 py-1.5 text-right font-mono tabular-nums text-zinc-600 dark:text-zinc-400">
                       {b.rps}
                     </td>
-                    <td className="px-3 py-1.5 text-right font-mono tabular-nums text-stone-900 dark:text-stone-100">
+                    <td className="px-3 py-1.5 text-right font-mono tabular-nums text-zinc-900 dark:text-zinc-100">
                       {b.requiredInstances}
                     </td>
-                    <td className="px-3 py-1.5 text-right font-mono tabular-nums text-stone-700 dark:text-stone-300">
+                    <td className="px-3 py-1.5 text-right font-mono tabular-nums text-zinc-600 dark:text-zinc-400">
                       {b.activeInstances}
                     </td>
-                    <td className="px-3 py-1.5 text-right font-mono font-bold tabular-nums text-red-700 dark:text-red-400">
+                    <td className="px-3 py-1.5 text-right font-mono font-medium tabular-nums text-rose-600 dark:text-rose-400">
                       −{b.shortageInstances}
                     </td>
-                    <td className="px-3 py-1.5 text-right font-mono tabular-nums text-red-700 dark:text-red-400">
-                      {b.unservedRps}
+                    <td className="py-1.5 pl-3 text-right font-mono tabular-nums text-zinc-600 dark:text-zinc-400">
+                      {b.unservedRps} req/s
                     </td>
                   </tr>
                 ))}

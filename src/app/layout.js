@@ -1,18 +1,18 @@
 import "./globals.css";
-import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import { APP_INFO } from "@/config/cloudConfig";
 import Navbar from "@/components/Navbar";
 import { ThemeProvider } from "@/components/ThemeProvider";
 
-const spaceGrotesk = Space_Grotesk({
+const inter = Inter({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-space",
+  variable: "--font-inter",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
   variable: "--font-jetbrains",
 });
 
@@ -40,16 +40,27 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+      className={`${inter.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-screen font-sans antialiased">
+      <body className="flex min-h-screen flex-col font-sans">
         <ThemeProvider>
           <Navbar />
-          {children}
+          <div className="flex-1">{children}</div>
+          <footer className="mt-16 border-t border-zinc-200 dark:border-zinc-800/80">
+            <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-5 text-xs text-zinc-500 dark:text-zinc-500 sm:px-6">
+              <span>
+                {APP_INFO.name} · Built by {APP_INFO.author} ({APP_INFO.rollNo})
+              </span>
+              <span>
+                ABES Engineering College Cloud Hackathon 2026 · Problem{" "}
+                {APP_INFO.problem}
+              </span>
+            </div>
+          </footer>
         </ThemeProvider>
       </body>
     </html>

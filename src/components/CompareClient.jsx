@@ -8,14 +8,14 @@ function formatInr(amount) {
   return `₹${Math.round(Number(amount) || 0).toLocaleString("en-IN")}`;
 }
 
-function DeltaBadge({ a, b, lowerIsBetter = true, suffix = "" }) {
+function DeltaCell({ a, b, lowerIsBetter = true, suffix = "" }) {
   const numA = Number(a) || 0;
   const numB = Number(b) || 0;
   const diff = numB - numA;
 
   if (Math.abs(diff) < 0.01) {
     return (
-      <span className="font-mono text-xs text-stone-400 dark:text-stone-500">
+      <span className="font-mono text-xs text-zinc-400 dark:text-zinc-600">
         —
       </span>
     );
@@ -31,10 +31,10 @@ function DeltaBadge({ a, b, lowerIsBetter = true, suffix = "" }) {
 
   return (
     <span
-      className={`rounded border px-1.5 py-0.5 font-mono text-[11px] font-bold tabular-nums ${
+      className={`font-mono text-xs font-medium tabular-nums ${
         isImprovement
-          ? "border-teal-800/30 bg-teal-50 text-teal-900 dark:border-teal-500/40 dark:bg-teal-500/15 dark:text-teal-300"
-          : "border-amber-700/30 bg-amber-50 text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/15 dark:text-amber-300"
+          ? "text-teal-700 dark:text-teal-400"
+          : "text-zinc-500 dark:text-zinc-400"
       }`}
     >
       {sign}
@@ -45,14 +45,14 @@ function DeltaBadge({ a, b, lowerIsBetter = true, suffix = "" }) {
 
 function ComparisonRow({ label, aText, bText, delta }) {
   return (
-    <tr className="border-b border-stone-200 hover:bg-stone-50 dark:border-stone-800 dark:hover:bg-stone-800/40">
-      <td className="py-2.5 pr-3 text-sm font-medium text-stone-700 dark:text-stone-300">
+    <tr className="border-b border-zinc-100 dark:border-zinc-800/70">
+      <td className="py-2.5 pr-3 text-sm text-zinc-600 dark:text-zinc-400">
         {label}
       </td>
-      <td className="px-3 py-2.5 text-right font-mono text-sm tabular-nums text-stone-900 dark:text-stone-50">
+      <td className="px-3 py-2.5 text-right font-mono text-sm tabular-nums text-zinc-900 dark:text-zinc-100">
         {aText}
       </td>
-      <td className="px-3 py-2.5 text-right font-mono text-sm tabular-nums text-stone-900 dark:text-stone-50">
+      <td className="px-3 py-2.5 text-right font-mono text-sm tabular-nums text-zinc-900 dark:text-zinc-100">
         {bText}
       </td>
       <td className="py-2.5 pl-3 text-right">{delta}</td>
@@ -151,50 +151,49 @@ export default function CompareClient() {
     scenario?.result?.costs?.[modelKey]?.total ?? 0;
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-7 sm:px-6">
+    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <span className="lab-tag">Side-by-Side Diff</span>
-          <h1 className="mt-1 text-3xl font-bold tracking-tight text-stone-900 dark:text-stone-50">
-            Compare saved scenarios
+          <h1 className="text-2xl font-semibold tracking-tight text-zinc-950 dark:text-white">
+            Compare scenarios
           </h1>
-          <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">
-            Pick two snapshots from Postgres to diff costs, models, and SLA
-            breaches.
+          <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+            Select two saved workloads to compare costs and elasticity side by
+            side.
           </p>
         </div>
-        <Link href="/" className="lab-btn-secondary">
-          ← Back to Advisor
+        <Link href="/" className="cw-btn-ghost">
+          Back to advisor
         </Link>
       </div>
 
       {listError && (
-        <div className="mb-5 rounded-lg border-2 border-red-700 bg-red-50 px-4 py-3 font-mono text-xs text-red-900 dark:border-red-500/60 dark:bg-red-950/50 dark:text-red-200">
+        <p className="mb-5 text-sm text-rose-600 dark:text-rose-400">
           {listError}
-        </div>
+        </p>
       )}
 
-      <section className="lab-card mb-6 grid grid-cols-1 gap-4 p-5 sm:grid-cols-2">
+      <section className="cw-surface mb-6 grid grid-cols-1 gap-4 p-5 sm:grid-cols-2">
         <div>
           <label
             htmlFor="select-a"
-            className="lab-tag mb-1.5"
+            className="mb-1.5 block text-xs font-medium text-zinc-500 dark:text-zinc-400"
           >
-            Slot A — Baseline
+            Scenario A
           </label>
           <select
             id="select-a"
             value={idA}
             onChange={(e) => handleSelectA(e.target.value)}
             disabled={loadingList}
-            className="w-full rounded-lg border-2 border-stone-900/20 bg-[#faf8f4] px-3 py-2 font-mono text-xs font-semibold text-stone-900 focus:border-stone-900 focus:outline-none dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+            className="cw-input"
           >
             <option value="">
-              {loadingList ? "Loading scenarios..." : "-- Pick Scenario A --"}
+              {loadingList ? "Loading..." : "Select scenario A"}
             </option>
             {list.map((item) => (
               <option key={item.id} value={item.id}>
-                {item.name} ({item.id}) — {formatInr(item.cheapestTotal)}/mo
+                {item.name} — {formatInr(item.cheapestTotal)}/mo
               </option>
             ))}
           </select>
@@ -203,23 +202,23 @@ export default function CompareClient() {
         <div>
           <label
             htmlFor="select-b"
-            className="mb-1.5 block font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-teal-800 dark:text-teal-400"
+            className="mb-1.5 block text-xs font-medium text-zinc-500 dark:text-zinc-400"
           >
-            Slot B — Challenger
+            Scenario B
           </label>
           <select
             id="select-b"
             value={idB}
             onChange={(e) => handleSelectB(e.target.value)}
             disabled={loadingList}
-            className="w-full rounded-lg border-2 border-stone-900/20 bg-[#faf8f4] px-3 py-2 font-mono text-xs font-semibold text-stone-900 focus:border-stone-900 focus:outline-none dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100"
+            className="cw-input"
           >
             <option value="">
-              {loadingList ? "Loading scenarios..." : "-- Pick Scenario B --"}
+              {loadingList ? "Loading..." : "Select scenario B"}
             </option>
             {list.map((item) => (
               <option key={item.id} value={item.id}>
-                {item.name} ({item.id}) — {formatInr(item.cheapestTotal)}/mo
+                {item.name} — {formatInr(item.cheapestTotal)}/mo
               </option>
             ))}
           </select>
@@ -227,22 +226,21 @@ export default function CompareClient() {
       </section>
 
       {fetchError && (
-        <div className="mb-5 rounded-lg border-2 border-amber-700 bg-amber-50 px-4 py-3 font-mono text-xs text-amber-900 dark:border-amber-500/50 dark:bg-amber-950/40 dark:text-amber-200">
+        <p className="mb-5 text-sm text-rose-600 dark:text-rose-400">
           {fetchError}
-        </div>
+        </p>
       )}
 
       {!loadingList && list.length === 0 && !listError && (
-        <div className="lab-card p-10 text-center">
-          <h2 className="text-lg font-bold text-stone-900 dark:text-stone-50">
+        <div className="cw-surface p-10 text-center">
+          <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
             No saved scenarios yet
-          </h2>
-          <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">
-            Save at least two workloads from the Advisor page to compare them
-            here.
           </p>
-          <Link href="/" className="lab-btn-primary mt-4 inline-block">
-            Open Advisor →
+          <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+            Save two workloads from the advisor page to compare them here.
+          </p>
+          <Link href="/" className="cw-btn-primary mt-4 inline-flex">
+            Open advisor
           </Link>
         </div>
       )}
@@ -251,44 +249,26 @@ export default function CompareClient() {
         <div className="space-y-6">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {[
-              {
-                label: "SLOT A",
-                s: scenarioA,
-                badge:
-                  "border-orange-700/40 bg-orange-100 text-orange-900 dark:border-orange-400/40 dark:bg-orange-500/15 dark:text-orange-300",
-              },
-              {
-                label: "SLOT B",
-                s: scenarioB,
-                badge:
-                  "border-teal-800/40 bg-teal-100 text-teal-900 dark:border-teal-400/40 dark:bg-teal-500/15 dark:text-teal-300",
-              },
-            ].map(({ label, s, badge }) => (
-              <div key={label} className="lab-card p-5">
-                <div className="flex items-center justify-between gap-2">
-                  <span
-                    className={`rounded border px-2 py-0.5 font-mono text-[10px] font-bold ${badge}`}
-                  >
-                    {label}
-                  </span>
+              { label: "Scenario A", s: scenarioA },
+              { label: "Scenario B", s: scenarioB },
+            ].map(({ label, s }) => (
+              <div key={label} className="cw-surface p-5">
+                <div className="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
+                  <span>{label}</span>
                   <Link
                     href={`/scenario/${s.id}`}
-                    className="font-mono text-xs text-orange-700 hover:underline dark:text-orange-400"
+                    className="font-mono hover:text-teal-700 dark:hover:text-teal-400"
                   >
-                    #{s.id} →
+                    {s.id}
                   </Link>
                 </div>
-                <h2 className="mt-2 text-lg font-bold text-stone-900 dark:text-stone-50">
+                <h2 className="mt-1.5 text-base font-semibold text-zinc-950 dark:text-white">
                   {s.name}
                 </h2>
-                <div className="mt-2 flex flex-wrap gap-2 font-mono text-[11px]">
-                  <span className="rounded border border-stone-900 bg-orange-500 px-2 py-0.5 font-bold text-white dark:text-stone-950">
-                    {s.result.recommendation.serviceModel}
-                  </span>
-                  <span className="rounded border border-stone-900/20 bg-stone-100 px-2 py-0.5 font-bold text-stone-800 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200">
-                    {s.result.recommendation.deploymentModel}
-                  </span>
-                  <span className="rounded border border-teal-800/30 bg-teal-50 px-2 py-0.5 font-bold text-teal-800 dark:bg-teal-500/15 dark:text-teal-300">
+                <div className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+                  {s.result.recommendation.serviceModel} ·{" "}
+                  {s.result.recommendation.deploymentModel} · Lowest{" "}
+                  <span className="font-mono text-teal-700 dark:text-teal-400">
                     {formatInr(s.result.costs.cheapestOverall.total)}/mo
                   </span>
                 </div>
@@ -296,17 +276,20 @@ export default function CompareClient() {
             ))}
           </div>
 
-          <section className="lab-card overflow-x-auto p-5 sm:p-6">
-            <h3 className="mb-3 font-mono text-xs font-bold uppercase tracking-wider text-stone-700 dark:text-stone-300">
-              Diff Table (Delta = B − A)
-            </h3>
-            <table className="w-full min-w-[560px] border-collapse text-left">
+          <section className="cw-surface overflow-x-auto p-5 sm:p-6">
+            <table className="w-full min-w-[540px] border-collapse text-left">
               <thead>
-                <tr className="border-b-2 border-stone-900 font-mono text-[10px] font-bold uppercase text-stone-600 dark:border-stone-600 dark:text-stone-400">
-                  <th className="py-2 pr-3">Metric</th>
-                  <th className="px-3 py-2 text-right">{scenarioA.name}</th>
-                  <th className="px-3 py-2 text-right">{scenarioB.name}</th>
-                  <th className="py-2 pl-3 text-right">Delta (B − A)</th>
+                <tr className="border-b border-zinc-200 text-xs font-medium text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
+                  <th className="py-2 pr-3 font-medium">Metric</th>
+                  <th className="px-3 py-2 text-right font-medium">
+                    {scenarioA.name}
+                  </th>
+                  <th className="px-3 py-2 text-right font-medium">
+                    {scenarioB.name}
+                  </th>
+                  <th className="py-2 pl-3 text-right font-medium">
+                    Difference
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -315,7 +298,7 @@ export default function CompareClient() {
                   aText={scenarioA.input.users}
                   bText={scenarioB.input.users}
                   delta={
-                    <DeltaBadge
+                    <DeltaCell
                       a={scenarioA.input.users}
                       b={scenarioB.input.users}
                       lowerIsBetter={false}
@@ -323,22 +306,22 @@ export default function CompareClient() {
                   }
                 />
                 <ComparisonRow
-                  label="Peak Traffic (req/s)"
+                  label="Peak traffic (req/s)"
                   aText={scenarioA.result.costs.traffic.peakRps}
                   bText={scenarioB.result.costs.traffic.peakRps}
                   delta={
-                    <DeltaBadge
+                    <DeltaCell
                       a={scenarioA.result.costs.traffic.peakRps}
                       b={scenarioB.result.costs.traffic.peakRps}
                     />
                   }
                 />
                 <ComparisonRow
-                  label="Spike Ratio (Peak/Avg)"
+                  label="Peak / avg ratio"
                   aText={`${scenarioA.result.costs.traffic.peakToAvgRatio}×`}
                   bText={`${scenarioB.result.costs.traffic.peakToAvgRatio}×`}
                   delta={
-                    <DeltaBadge
+                    <DeltaCell
                       a={scenarioA.result.costs.traffic.peakToAvgRatio}
                       b={scenarioB.result.costs.traffic.peakToAvgRatio}
                       suffix="×"
@@ -350,7 +333,7 @@ export default function CompareClient() {
                   aText={scenarioA.input.storageGb}
                   bText={scenarioB.input.storageGb}
                   delta={
-                    <DeltaBadge
+                    <DeltaCell
                       a={scenarioA.input.storageGb}
                       b={scenarioB.input.storageGb}
                       suffix=" GB"
@@ -358,11 +341,11 @@ export default function CompareClient() {
                   }
                 />
                 <ComparisonRow
-                  label="Data Out (GB/mo)"
+                  label="Transfer (GB/mo)"
                   aText={scenarioA.input.dataOutGb}
                   bText={scenarioB.input.dataOutGb}
                   delta={
-                    <DeltaBadge
+                    <DeltaCell
                       a={scenarioA.input.dataOutGb}
                       b={scenarioB.input.dataOutGb}
                       suffix=" GB"
@@ -370,23 +353,23 @@ export default function CompareClient() {
                   }
                 />
                 <ComparisonRow
-                  label="OS-Level Control"
+                  label="OS-level control"
                   aText={scenarioA.input.needsOsControl ? "Yes" : "No"}
                   bText={scenarioB.input.needsOsControl ? "Yes" : "No"}
-                  delta={<span className="font-mono text-xs text-stone-400">—</span>}
+                  delta={<span className="text-xs text-zinc-400">—</span>}
                 />
                 <ComparisonRow
-                  label="Data on Campus"
+                  label="Data on campus"
                   aText={scenarioA.input.dataOnCampus ? "Yes" : "No"}
                   bText={scenarioB.input.dataOnCampus ? "Yes" : "No"}
-                  delta={<span className="font-mono text-xs text-stone-400">—</span>}
+                  delta={<span className="text-xs text-zinc-400">—</span>}
                 />
                 <ComparisonRow
                   label="On-Demand IaaS / mo"
                   aText={formatInr(getModelTotal(scenarioA, "onDemandIaas"))}
                   bText={formatInr(getModelTotal(scenarioB, "onDemandIaas"))}
                   delta={
-                    <DeltaBadge
+                    <DeltaCell
                       a={getModelTotal(scenarioA, "onDemandIaas")}
                       b={getModelTotal(scenarioB, "onDemandIaas")}
                       suffix="₹"
@@ -398,7 +381,7 @@ export default function CompareClient() {
                   aText={formatInr(getModelTotal(scenarioA, "reservedIaas"))}
                   bText={formatInr(getModelTotal(scenarioB, "reservedIaas"))}
                   delta={
-                    <DeltaBadge
+                    <DeltaCell
                       a={getModelTotal(scenarioA, "reservedIaas")}
                       b={getModelTotal(scenarioB, "reservedIaas")}
                       suffix="₹"
@@ -410,7 +393,7 @@ export default function CompareClient() {
                   aText={formatInr(getModelTotal(scenarioA, "paas"))}
                   bText={formatInr(getModelTotal(scenarioB, "paas"))}
                   delta={
-                    <DeltaBadge
+                    <DeltaCell
                       a={getModelTotal(scenarioA, "paas")}
                       b={getModelTotal(scenarioB, "paas")}
                       suffix="₹"
@@ -422,7 +405,7 @@ export default function CompareClient() {
                   aText={formatInr(getModelTotal(scenarioA, "saas"))}
                   bText={formatInr(getModelTotal(scenarioB, "saas"))}
                   delta={
-                    <DeltaBadge
+                    <DeltaCell
                       a={getModelTotal(scenarioA, "saas")}
                       b={getModelTotal(scenarioB, "saas")}
                       suffix="₹"
@@ -434,7 +417,7 @@ export default function CompareClient() {
                   aText={formatInr(getModelTotal(scenarioA, "onPremise"))}
                   bText={formatInr(getModelTotal(scenarioB, "onPremise"))}
                   delta={
-                    <DeltaBadge
+                    <DeltaCell
                       a={getModelTotal(scenarioA, "onPremise")}
                       b={getModelTotal(scenarioB, "onPremise")}
                       suffix="₹"
@@ -442,11 +425,11 @@ export default function CompareClient() {
                   }
                 />
                 <ComparisonRow
-                  label="Idle Waste %"
+                  label="Over-provisioning waste"
                   aText={`${scenarioA.result.elasticity.overProvisioningWastePercent}%`}
                   bText={`${scenarioB.result.elasticity.overProvisioningWastePercent}%`}
                   delta={
-                    <DeltaBadge
+                    <DeltaCell
                       a={scenarioA.result.elasticity.overProvisioningWastePercent}
                       b={scenarioB.result.elasticity.overProvisioningWastePercent}
                       suffix="%"
@@ -454,7 +437,7 @@ export default function CompareClient() {
                   }
                 />
                 <ComparisonRow
-                  label="Scaling Savings / mo"
+                  label="Saved by scaling / mo"
                   aText={formatInr(
                     scenarioA.result.elasticity.moneySavedPerMonth
                   )}
@@ -462,7 +445,7 @@ export default function CompareClient() {
                     scenarioB.result.elasticity.moneySavedPerMonth
                   )}
                   delta={
-                    <DeltaBadge
+                    <DeltaCell
                       a={scenarioA.result.elasticity.moneySavedPerMonth}
                       b={scenarioB.result.elasticity.moneySavedPerMonth}
                       lowerIsBetter={false}
@@ -471,11 +454,11 @@ export default function CompareClient() {
                   }
                 />
                 <ComparisonRow
-                  label="SLA Breach Hours"
+                  label="SLA breach hours"
                   aText={`${scenarioA.result.elasticity.slaBreachCount} hrs`}
                   bText={`${scenarioB.result.elasticity.slaBreachCount} hrs`}
                   delta={
-                    <DeltaBadge
+                    <DeltaCell
                       a={scenarioA.result.elasticity.slaBreachCount}
                       b={scenarioB.result.elasticity.slaBreachCount}
                       suffix=" hrs"

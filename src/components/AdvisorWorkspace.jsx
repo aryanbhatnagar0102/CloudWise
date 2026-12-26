@@ -67,61 +67,46 @@ export default function AdvisorWorkspace() {
   }
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-7 sm:px-6">
+    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       {/* Compact Print-only PDF Report Header (Page 1 top) */}
-      <div className="print-only mb-3 border-b-2 border-stone-900 pb-2">
+      <div className="print-only mb-3 border-b border-zinc-900 pb-2">
         <div className="flex items-start justify-between">
           <div>
-            <h1 className="text-xl font-bold text-stone-900">
+            <h1 className="text-lg font-semibold text-zinc-900">
               {APP_INFO.name} — Scenario Report
             </h1>
-            <p className="text-[11px] text-stone-600">{APP_INFO.subtitle}</p>
+            <p className="text-[11px] text-zinc-500">{APP_INFO.subtitle}</p>
           </div>
-          <div className="text-right font-mono text-[10px] text-stone-700">
+          <div className="text-right font-mono text-[10px] text-zinc-600">
             <div>
-              <strong>{APP_INFO.author}</strong> · {APP_INFO.rollNo}
+              {APP_INFO.author} · {APP_INFO.rollNo}
             </div>
             <div>Problem {APP_INFO.problem} · ABES Cloud Hackathon 2026</div>
           </div>
         </div>
-        <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-0.5 font-mono text-[10px] text-stone-700">
-          <span>
-            USERS=<strong>{input.users}</strong>
-          </span>
-          <span>
-            STORAGE=<strong>{input.storageGb}GB</strong>
-          </span>
-          <span>
-            EGRESS=<strong>{input.dataOutGb}GB</strong>
-          </span>
-          <span>
-            OS_CTRL=<strong>{input.needsOsControl ? "YES" : "NO"}</strong>
-          </span>
-          <span>
-            ON_CAMPUS=<strong>{input.dataOnCampus ? "YES" : "NO"}</strong>
-          </span>
+        <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-0.5 font-mono text-[10px] text-zinc-600">
+          <span>Users: {input.users}</span>
+          <span>Storage: {input.storageGb} GB</span>
+          <span>Transfer: {input.dataOutGb} GB</span>
+          <span>OS control: {input.needsOsControl ? "Yes" : "No"}</span>
+          <span>Campus data: {input.dataOnCampus ? "Yes" : "No"}</span>
         </div>
       </div>
 
-      {/* Screen Header — grounded, student-lab style */}
+      {/* Minimal Page Header */}
       <div className="no-print mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <span className="lab-tag">
-            ABES Cloud Rate-Card Desk · Problem {APP_INFO.problem}
-          </span>
-          <h1 className="mt-1 text-3xl font-bold leading-tight tracking-tight text-stone-900 dark:text-stone-50 sm:text-4xl">
-            Stop guessing your cloud bill.
+          <h1 className="text-2xl font-semibold tracking-tight text-zinc-950 dark:text-white sm:text-3xl">
+            Cloud cost advisor
           </h1>
-          <p className="mt-1.5 max-w-2xl text-sm text-stone-600 dark:text-stone-400">
-            Dial in a 24-hour traffic curve to compare On-Demand, Reserved,
-            PaaS, SaaS, and On-Premise — complete with 1-hour scale-lag SLA
-            breaches and a break-even line.
+          <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+            Model your 24-hour workload against the ABES Cloud rate card.
           </p>
         </div>
         <ExportPdfButton />
       </div>
 
-      <div className="mb-6">
+      <div className="no-print mb-6">
         <SaveScenarioBar input={payload} defaultName={defaultScenarioName} />
       </div>
 
@@ -140,8 +125,8 @@ export default function AdvisorWorkspace() {
         </div>
       </div>
 
-      {/* Page 1 in PDF: Header + Cost Results + Mixed Plan Calculator
-          Page 2 in PDF: 24-Hour Elasticity Simulator + Break-Even Chart */}
+      {/* PDF Page 1: Header + Cost Results + Mixed Plan Calculator
+          PDF Page 2: 24-Hour Elasticity Simulator + Break-Even Chart */}
       <div className="mt-6 print:mt-0">
         <MixedPlanCalculator input={input} />
       </div>

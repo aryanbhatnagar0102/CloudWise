@@ -10,8 +10,8 @@ export default function ComparePage() {
   return (
     <Suspense
       fallback={
-        <main className="mx-auto max-w-6xl px-4 py-12 text-center font-mono text-xs text-stone-500 dark:text-stone-400">
-          Loading comparison view...
+        <main className="mx-auto max-w-6xl px-4 py-12 text-center text-xs text-zinc-500 dark:text-zinc-400">
+          Loading comparison...
         </main>
       }
     >

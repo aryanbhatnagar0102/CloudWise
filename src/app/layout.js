@@ -1,5 +1,6 @@
 import "./globals.css";
 import { APP_INFO } from "@/config/cloudConfig";
+import Navbar from "@/components/Navbar";
 
 export const metadata = {
   title: `${APP_INFO.name} — ${APP_INFO.subtitle}`,
@@ -10,7 +11,10 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className="min-h-screen antialiased">{children}</body>
+      <body className="min-h-screen antialiased">
+        <Navbar />
+        {children}
+      </body>
     </html>
   );
 }

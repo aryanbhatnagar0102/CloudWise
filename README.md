@@ -197,9 +197,9 @@ npm run start
 
 - **Live Deployment (Vercel):** https://cloud-wise-taupe.vercel.app/
 - **Health Check:** https://cloud-wise-taupe.vercel.app/health
-- **GitHub Repository:** `<add-your-github-repo-url>`
-- **Sample Shared Scenario:** `https://cloud-wise-taupe.vercel.app/scenario/<id>`
-- **Demo Video:** `<add-your-demo-video-link>`
+- **GitHub Repository:** https://github.com/aryanbhatnagar0102/CloudWise.git
+- **Sample Shared Scenario:** https://cloud-wise-taupe.vercel.app/compare?a=lmHTdQif&b=VCC05LD9
+- **Demo Video:** https://drive.google.com/file/d/1JqvHJ5LPT36OEWe-RdIAtsKWIi4huaOt/view?usp=drive_link
 
 ---
 
